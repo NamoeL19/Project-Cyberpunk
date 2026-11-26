@@ -1,0 +1,14 @@
+[remap]
+
+importer="func_godot.map"
+type="QuakeMapFile"
+uid="uid://cjdsdk14434qv"
+path="res://.godot/imported/level1.4.map-82cb26fbbbba1cc3fb2a1df742c727f9.tres"
+
+[deps]
+
+source_file="res://trenchbroom/maps/autosave/level1.4.map"
+dest_files=["res://.godot/imported/level1.4.map-82cb26fbbbba1cc3fb2a1df742c727f9.tres"]
+
+[params]
+

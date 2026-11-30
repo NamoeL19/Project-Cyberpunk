@@ -31,11 +31,64 @@ var gravity = 9.8
 @onready var health_label = $PlayerHud/CanvasLayer/HealthLabel
 @onready var ammo_label = $PlayerHud/CanvasLayer/AmmoLabel
 
+#VARIAVEIS PARA AS ESCADAS
+const MAX_STEP_HEIGHT = 0.5
+var _snapped_to_stairs_last_frame := false
+var _last_frame_was_on_floor = -INF
+
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	$Components/HealthComponent.died.connect(on_died)
 	$Components/HealthComponent.health_changed.connect(_on_health_changed)
 	$Components/WeaponController.ammo_changed.connect(_on_ammo_changed)
+	
+func is_surface_too_steep(normal: Vector3) -> bool:
+	return normal.angle_to(Vector3.UP) > self.floor_max_angle
+	
+func _run_body_test_motion(from: Transform3D, motion: Vector3, result = null) -> bool:
+	if not result: result = PhysicsTestMotionResult3D.new()
+	var params = PhysicsTestMotionParameters3D.new()
+	params.from = from
+	params.motion = motion
+	return PhysicsServer3D.body_test_motion(self.get_rid(), params, result)
+	
+#FUNÇÃO QUE VAI VERIFICAR A DECIDA DA ESCADA (eu acho que foi isso que o video falou pelo menos)
+func _snap_down_to_stairs_check() -> void:
+	var did_snap := false
+	var floor_below : bool = $StairsBelowRayCast3D.is_colliding() and not is_surface_too_steep($StairsBelowRayCast3D.get_collision_normal())
+	var was_on_floor_last_frame = Engine.get_physics_frames() - _last_frame_was_on_floor == 1
+	if not is_on_floor() and velocity.y <= 0 and (was_on_floor_last_frame or _snapped_to_stairs_last_frame) and floor_below:
+		var body_test_result = PhysicsTestMotionResult3D.new()
+		if _run_body_test_motion(self.global_transform, Vector3(0, -MAX_STEP_HEIGHT, 0), body_test_result):
+			var translate_y = body_test_result.get_travel().y
+			self.position.y += translate_y
+			apply_floor_snap()
+			did_snap = true
+			print("DESCEU DA ONDE MEUUUUU? DAQUI Ó: ", translate_y)
+	_snapped_to_stairs_last_frame = did_snap
+
+func _snap_up_stairs_check(delta) -> bool:
+	if not is_on_floor() and not _snapped_to_stairs_last_frame:
+		return false
+	var expected_move_motion = self.velocity * Vector3(1, 0, 1) * delta
+	var step_pos_with_clearence = self.global_transform.translated(expected_move_motion + Vector3(0, MAX_STEP_HEIGHT * 2.0, 0))
+	# UM MONTE DE COMENTARIOS QUE TEM NO VIDEO MAS NÃO IREI FAZER POR PREGUIÇA
+	# ELE EXPLICOU MAS TO SEM SACO PRA ESCREVER HEHE
+	# Quer ver? vê o video "Smooth Up & Down Stair Handling | Godot 4 FPS Controller Tutorial"
+	var down_check_result = PhysicsTestMotionResult3D.new()
+	if (_run_body_test_motion(step_pos_with_clearence, Vector3(0, -MAX_STEP_HEIGHT * 2.0, 0), down_check_result) and (down_check_result.get_collider().is_class("StaticBody3D") or down_check_result.get_collider().is_class("CSGShape3D"))):
+		var step_height = ((step_pos_with_clearence.origin + down_check_result.get_travel()) - self.global_position).y
+		# MAIS UM MONTE DE COMENTARIOS
+		if step_height > MAX_STEP_HEIGHT or step_height <= 0.01 or (down_check_result.get_collision_point() - self.global_position).y > MAX_STEP_HEIGHT:
+			return false
+		$StairsAheadRayCast3D.global_position = down_check_result.get_collision_point() + Vector3(0, MAX_STEP_HEIGHT, 0) + expected_move_motion.normalized() * 0.1
+		$StairsAheadRayCast3D.force_raycast_update()
+		if $StairsAheadRayCast3D.is_colliding() and not is_surface_too_steep($StairsAheadRayCast3D.get_collision_normal()):
+			self.global_position = step_pos_with_clearence.origin + down_check_result.get_travel()
+			apply_floor_snap()
+			_snapped_to_stairs_last_frame = true
+			return true
+	return false
 	
 #HUD IMPROVISADO TIRAR DEPOIS
 func _on_health_changed(current_health: float) -> void:
@@ -58,6 +111,11 @@ func _unhandled_input(event):
 		$Components/WeaponController.reload()
 		
 func _physics_process(delta: float) -> void:
+	#SUBIR E DESCER ESCADA
+	if is_on_floor(): _last_frame_was_on_floor = Engine.get_physics_frames()
+	
+	
+	
 	#gravidade
 	if not is_on_floor():
 		velocity.y -= gravity * delta
@@ -113,7 +171,11 @@ func _physics_process(delta: float) -> void:
 	var target_fov = BASE_FOV + FOV_CHANGE * velocity_clamped
 	camera.fov = lerp(camera.fov, target_fov, delta * 8.0)
 	
-	move_and_slide()
+	if not _snap_up_stairs_check(delta):
+		#TEM UM MONTE DE COMENTARIOS AQUI TAMBEM MAS PREGUIÇA DE ESCREVER
+		#MAS É ISSO AI
+		move_and_slide()
+		_snap_down_to_stairs_check()
 
 func _headbob(time) -> Vector3:
 	var pos = Vector3.ZERO

@@ -561,6 +561,7 @@ points = PackedVector3Array(-28, 6.5, 26, -28, 0.5, 26, -28.5, 6.5, 26, -28.5, 0
 [node name="level1" type="Node3D" unique_id=585847597]
 
 [node name="FuncGodotMap" type="Node3D" parent="." unique_id=183129577]
+transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.65, 0, 0, 0)
 script = ExtResource("1_6iamk")
 local_map_file = "uid://c3c3v5c3jh8wl"
 map_settings = ExtResource("2_nsrm0")
@@ -1023,7 +1024,7 @@ shape = SubResource("ConvexPolygonShape3D_0y583")
 shape = SubResource("ConvexPolygonShape3D_omxac")
 
 [node name="player" parent="." unique_id=43849580 instance=ExtResource("4_6761a")]
-transform = Transform3D(-0.5509974, 0, -0.834507, 0, 1, 0, 0.834507, 0, -0.5509974, -23.161505, 1.5341581, -37.528004)
+transform = Transform3D(-0.5509974, 0, -0.834507, 0, 1, 0, 0.834507, 0, -0.5509974, -23.161505, 1.5341581, -24.047075)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=346355680]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 35.86603, 53.15375)

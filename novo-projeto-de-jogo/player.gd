@@ -36,6 +36,14 @@ const MAX_STEP_HEIGHT = 0.5
 var _snapped_to_stairs_last_frame := false
 var _last_frame_was_on_floor = -INF
 
+#TESTAR O FMOD SÓ
+@onready var footsteps = $FmodEventEmitter2D
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_accept"):
+		print("Tentando reproduzir Footsteps")
+		footsteps.play_one_shot()
+
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	$Components/HealthComponent.died.connect(on_died)

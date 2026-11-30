@@ -76,6 +76,13 @@ shadow_offset = Vector2(2.9, 2.885)
 [node name="player" type="CharacterBody3D" unique_id=43849580 groups=["player"]]
 script = ExtResource("1_3vyb7")
 
+[node name="FmodEventEmitter2D" type="FmodEventEmitter2D" parent="." unique_id=1692484123]
+event_name = "event:/Events/Player/Footsteps"
+event_guid = "{4471b947-f185-4a6a-948f-d13b89edd99a}"
+allow_fadeout = false
+
+[node name="FmodListener3D" type="FmodListener3D" parent="." unique_id=315186071]
+
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1132613956]
 mesh = SubResource("CapsuleMesh_g4v7s")
 

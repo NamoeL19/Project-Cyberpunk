@@ -8,12 +8,20 @@
 
 config_version=5
 
+[Fmod]
+
+General/banks_path="res://assets/FMOD"
+
 [application]
 
 config/name="TCC Cyberpunk"
 run/main_scene="uid://cb8rulcaojiur"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+FmodManager="*uid://cds10pm7hwn3p"
 
 [display]
 
@@ -24,7 +32,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/func_godot/plugin.cfg")
+enabled=PackedStringArray("res://addons/fmod/plugin.cfg", "res://addons/func_godot/plugin.cfg")
 
 [file_customization]
 

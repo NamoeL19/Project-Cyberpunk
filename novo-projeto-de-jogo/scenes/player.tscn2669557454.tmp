@@ -1,0 +1,170 @@
+[gd_scene format=3 uid="uid://cj68llba7rk33"]
+
+[ext_resource type="Script" uid="uid://duft28gepd4yh" path="res://player.gd" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://cvmlbomm2sfbd" path="res://scripts/components/hurt_component.gd" id="2_qhqgy"]
+[ext_resource type="Script" uid="uid://c8mf3fmtgf5j3" path="res://scripts/components/health_component.gd" id="3_dqkch"]
+[ext_resource type="Script" uid="uid://dqpm2d1g275fs" path="res://assets/weapons/scripts/weapon_controller.gd" id="4_qlg0r"]
+[ext_resource type="Resource" uid="uid://c7ngle4eh2gaf" path="res://assets/weapons/recourses/pistol.tres" id="5_tuyoq"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_g4v7s"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_3vyb7"]
+points = PackedVector3Array(0.38808236, 0.5888041, 0.013298327, -0.388082, -0.58880365, -0.013374248, -0.38808233, -0.5888042, 0.013298329, -0.33784845, 0.7027541, 0.067446955, -0.013374248, 0.58880365, -0.388082, 0.2820629, -0.6987575, 0.20149529, 0.17285605, -0.6385711, -0.33264202, -0.09256211, 0.5557874, 0.38369715, -0.22240482, -0.54951364, 0.32707036, -0.22240633, -0.54951733, -0.32707247, -0.12361767, -0.8791931, -0.013726605, -0.32707247, 0.54951733, -0.22240633, 0.09618819, 0.88083875, -0.06876161, 0.17120443, 0.5535348, 0.3558029, 0.013298327, -0.5888041, 0.38808236, 0.3557666, -0.55347836, -0.17126173, 0.27658004, 0.5796744, -0.27657998, -0.32710296, 0.5495686, 0.22235282, 0.327103, -0.54956853, 0.22235279, 0.067995764, 0.81738925, 0.2315259, 0.123147644, -0.84895074, -0.15059146, -0.150588, 0.84893125, -0.123222485, -0.06807214, -0.8173782, 0.23152275, -0.013374168, -0.58880013, -0.38807967, 0.3271051, 0.54957205, 0.22235423, 0.38808465, -0.58880764, 0.013298407, -0.38807967, 0.58880013, -0.013374168, -0.1746835, -0.75265944, -0.25534776, -0.17126693, 0.5534951, -0.35577732, -0.35579216, -0.5535182, 0.17119929, -0.35577732, -0.5534951, -0.17126693, -0.17594947, 0.8122288, 0.17587267)
+
+[sub_resource type="Animation" id="Animation_3vyb7"]
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("head:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.6586018, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_g2els"]
+resource_name = "StadingToCrounch"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("head:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0.65, 0), Vector3(0, 0.15, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qhqgy"]
+_data = {
+&"RESET": SubResource("Animation_3vyb7"),
+&"StadingToCrounch": SubResource("Animation_g2els")
+}
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
+radius = 0.4
+height = 1.2996094
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(0.8, 1.8000001, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_qhqgy"]
+font_size = 38
+font_color = Color(1, 0.14509805, 0.09019608, 1)
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 0
+shadow_color = Color(0, 0, 0, 0.5176471)
+shadow_offset = Vector2(2.045, 5.455)
+
+[sub_resource type="LabelSettings" id="LabelSettings_qlg0r"]
+font_size = 31
+font_color = Color(0, 1, 1, 1)
+shadow_size = 7
+shadow_color = Color(0, 0, 0, 0.4627451)
+shadow_offset = Vector2(2.9, 2.885)
+
+[node name="player" type="CharacterBody3D" unique_id=43849580 groups=["player"]]
+script = ExtResource("1_3vyb7")
+footstep_event_path = "event:/Events/Player/Footsteps"
+
+[node name="JumpEmitter" type="FmodEventEmitter3D" parent="." unique_id=1149416114]
+event_name = "event:/Events/Player/Jump"
+event_guid = "{83a9de05-5e2d-4c09-8135-eadf7cbfbc00}"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="LandEmitter" type="FmodEventEmitter3D" parent="." unique_id=595302428]
+event_name = "event:/Events/Player/Landing"
+event_guid = "{66b13947-f38e-42ca-9455-539aa0f2c20d}"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1132613956]
+mesh = SubResource("CapsuleMesh_g4v7s")
+
+[node name="StandingCollisionShape" type="CollisionShape3D" parent="." unique_id=471215012]
+shape = SubResource("ConvexPolygonShape3D_3vyb7")
+debug_color = Color(0.96357936, 6.738305e-07, 0.50072265, 0.41960785)
+
+[node name="head" type="Node3D" parent="." unique_id=843649998]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6586018, 0)
+
+[node name="Camera3D" type="Camera3D" parent="head" unique_id=1974227084]
+
+[node name="FmodListener3D" type="FmodListener3D" parent="head/Camera3D" unique_id=315186071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.011750102, 0)
+
+[node name="RayCast3D" type="RayCast3D" parent="head/Camera3D" unique_id=1169817994]
+target_position = Vector3(0, -1, -100)
+collision_mask = 3
+collide_with_areas = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=566155448]
+libraries/ = SubResource("AnimationLibrary_qhqgy")
+
+[node name="CrounchCollisionShape" type="CollisionShape3D" parent="." unique_id=1086430998]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2366699, 0)
+shape = SubResource("CapsuleShape3D_g4v7s")
+debug_color = Color(0.62015855, 0.5348062, 0, 0.41960785)
+
+[node name="HurtBoxComponent" type="Area3D" parent="." unique_id=255009547 node_paths=PackedStringArray("health_component")]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("2_qhqgy")
+health_component = NodePath("../Components/HealthComponent")
+metadata/_custom_type_script = "uid://cvmlbomm2sfbd"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HurtBoxComponent" unique_id=1980825538]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9802322e-08, 0.099999994, 0)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="Components" type="Node" parent="." unique_id=338022322]
+
+[node name="HealthComponent" type="Node" parent="Components" unique_id=44574406]
+script = ExtResource("3_dqkch")
+max_health = 50
+metadata/_custom_type_script = "uid://c8mf3fmtgf5j3"
+
+[node name="WeaponController" type="Node" parent="Components" unique_id=465992568 node_paths=PackedStringArray("weapon_model_parent", "muzzle_raycast", "shooter")]
+script = ExtResource("4_qlg0r")
+current_weapon = ExtResource("5_tuyoq")
+weapon_model_parent = NodePath("../../head/Camera3D")
+muzzle_raycast = NodePath("../../head/Camera3D/RayCast3D")
+shooter = NodePath("../..")
+metadata/_custom_type_script = "uid://dqpm2d1g275fs"
+
+[node name="PlayerHud" type="Node" parent="." unique_id=1540902019]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="PlayerHud" unique_id=1885249134]
+
+[node name="HealthLabel" type="Label" parent="PlayerHud/CanvasLayer" unique_id=90397821]
+offset_left = 28.0
+offset_top = 622.0
+offset_right = 171.0
+offset_bottom = 675.0
+text = "Vida: 50"
+label_settings = SubResource("LabelSettings_qhqgy")
+
+[node name="AmmoLabel" type="Label" parent="PlayerHud/CanvasLayer" unique_id=1557111098]
+offset_left = 1022.0
+offset_top = 625.0
+offset_right = 1250.0
+offset_bottom = 669.0
+text = "Munição: 12/12"
+label_settings = SubResource("LabelSettings_qlg0r")
+
+[node name="StairsAheadRayCast3D" type="RayCast3D" parent="." unique_id=1880824367]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1920929e-07, -0.31047985, -0.73864746)
+target_position = Vector3(0, -0.55, 0)
+
+[node name="StairsBelowRayCast3D" type="RayCast3D" parent="." unique_id=306350820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6036739, 0)
+target_position = Vector3(0, -0.75, 0)

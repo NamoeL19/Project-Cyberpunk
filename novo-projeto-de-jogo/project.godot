@@ -22,6 +22,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 FmodManager="*uid://cds10pm7hwn3p"
+FmodBankLoader_autoLoad_="*uid://dgsmbgufkoicq"
 
 [display]
 
@@ -49,6 +50,10 @@ folder_colors={
 
 player=""
 enemies=""
+surface_grass=""
+surface_metal=""
+surface_wood=""
+surface_concrete=""
 
 [input]
 

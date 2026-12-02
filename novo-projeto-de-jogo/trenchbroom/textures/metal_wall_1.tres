@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://m6vneblj4xc3"]
+
+[ext_resource type="Texture2D" uid="uid://cxwpynyxix805" path="res://trenchbroom/textures/metal_wall_1.jpg" id="1_a83rp"]
+
+[resource]
+albedo_texture = ExtResource("1_a83rp")
+metallic_specular = 0.0
+texture_filter = 2

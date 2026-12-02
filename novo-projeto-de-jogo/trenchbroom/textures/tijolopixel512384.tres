@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://n2wsigbhbknm"]
+
+[ext_resource type="Texture2D" uid="uid://cw2upvv4g4k72" path="res://trenchbroom/textures/tijolopixel512384.png" id="1_bddey"]
+
+[resource]
+albedo_texture = ExtResource("1_bddey")
+metallic_specular = 0.0
+texture_filter = 2

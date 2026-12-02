@@ -74,8 +74,10 @@ shadow_size = 7
 shadow_color = Color(0, 0, 0, 0.4627451)
 shadow_offset = Vector2(2.9, 2.885)
 
-[node name="player" type="CharacterBody3D" unique_id=43849580 groups=["player"]]
+[node name="player" type="CharacterBody3D" unique_id=43849580 node_paths=PackedStringArray("hurt_audio", "dead_audio") groups=["player"]]
 script = ExtResource("1_3vyb7")
+hurt_audio = NodePath("HurtEmitter")
+dead_audio = NodePath("DiedEmitter")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1132613956]
 mesh = SubResource("CapsuleMesh_g4v7s")
@@ -208,6 +210,16 @@ event_guid = "{83a9de05-5e2d-4c09-8135-eadf7cbfbc00}"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.91513777, 0)
 
 [node name="LandEmitter" type="FmodEventEmitter3D" parent="." unique_id=1989424059]
+event_name = "event:/Events/Player/Landing"
+event_guid = "{66b13947-f38e-42ca-9455-539aa0f2c20d}"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.91513777, 0)
+
+[node name="DiedEmitter" type="FmodEventEmitter3D" parent="." unique_id=684973930]
+event_name = "event:/Events/Player/Landing"
+event_guid = "{66b13947-f38e-42ca-9455-539aa0f2c20d}"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.91513777, 0)
+
+[node name="HurtEmitter" type="FmodEventEmitter3D" parent="." unique_id=889147652]
 event_name = "event:/Events/Player/Landing"
 event_guid = "{66b13947-f38e-42ca-9455-539aa0f2c20d}"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.91513777, 0)

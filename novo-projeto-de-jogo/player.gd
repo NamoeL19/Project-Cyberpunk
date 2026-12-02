@@ -31,6 +31,10 @@ var gravity = 9.8
 @onready var health_label = $PlayerHud/CanvasLayer/HealthLabel
 @onready var ammo_label = $PlayerHud/CanvasLayer/AmmoLabel
 
+#SOM DE DANO E MORTE TIRAR DEPOIS URGEMENTE
+@export var hurt_audio: FmodEventEmitter3D
+@export var dead_audio: FmodEventEmitter3D
+
 #VARIAVEIS PARA AS ESCADAS
 const MAX_STEP_HEIGHT = 0.5
 var _snapped_to_stairs_last_frame := false

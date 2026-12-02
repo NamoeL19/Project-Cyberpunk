@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://c8mf3fmtgf5j3" path="res://scripts/components/health_component.gd" id="3_dqkch"]
 [ext_resource type="Script" uid="uid://dqpm2d1g275fs" path="res://assets/weapons/scripts/weapon_controller.gd" id="4_qlg0r"]
 [ext_resource type="Resource" uid="uid://c7ngle4eh2gaf" path="res://assets/weapons/recourses/pistol.tres" id="5_tuyoq"]
+[ext_resource type="Texture2D" uid="uid://b8ug5xnmdfpul" path="res://placeholders/kenney_crosshair-pack/PNG/Outline/crosshair-140.png" id="6_tuyoq"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_g4v7s"]
 radius = 0.4
@@ -96,6 +97,21 @@ target_position = Vector3(0, -1, -100)
 collision_mask = 3
 collide_with_areas = true
 
+[node name="GunshotEmitter" type="FmodEventEmitter3D" parent="head/Camera3D/RayCast3D" unique_id=1126516187]
+event_name = "event:/Events/Player/Gunshot"
+event_guid = "{f1f0b30b-e268-477b-9734-ff210512da05}"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.40999568, -0.39109862, -0.36881828)
+
+[node name="GunDryFireEmitter" type="FmodEventEmitter3D" parent="head/Camera3D/RayCast3D" unique_id=1418439549]
+event_name = "event:/Events/Player/GunDryFire"
+event_guid = "{21292317-d552-45ad-82f2-9da7919fe851}"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.40999568, -0.39109862, -0.36881828)
+
+[node name="GunReloadEmitter" type="FmodEventEmitter3D" parent="head/Camera3D/RayCast3D" unique_id=1941617899]
+event_name = "event:/Events/Player/GunReload"
+event_guid = "{7ccf8b36-5c98-49bd-bf0b-a976cc61d17c}"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.40999568, -0.39109862, -0.36881828)
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=566155448]
 libraries/ = SubResource("AnimationLibrary_qhqgy")
 
@@ -122,12 +138,15 @@ script = ExtResource("3_dqkch")
 max_health = 50
 metadata/_custom_type_script = "uid://c8mf3fmtgf5j3"
 
-[node name="WeaponController" type="Node" parent="Components" unique_id=465992568 node_paths=PackedStringArray("weapon_model_parent", "muzzle_raycast", "shooter")]
+[node name="WeaponController" type="Node" parent="Components" unique_id=465992568 node_paths=PackedStringArray("weapon_model_parent", "muzzle_raycast", "shooter", "fire_emitter", "dry_fire_emitter", "pistol_reload")]
 script = ExtResource("4_qlg0r")
 current_weapon = ExtResource("5_tuyoq")
 weapon_model_parent = NodePath("../../head/Camera3D")
 muzzle_raycast = NodePath("../../head/Camera3D/RayCast3D")
 shooter = NodePath("../..")
+fire_emitter = NodePath("../../head/Camera3D/RayCast3D/GunshotEmitter")
+dry_fire_emitter = NodePath("../../head/Camera3D/RayCast3D/GunDryFireEmitter")
+pistol_reload = NodePath("../../head/Camera3D/RayCast3D/GunReloadEmitter")
 metadata/_custom_type_script = "uid://dqpm2d1g275fs"
 
 [node name="PlayerHud" type="Node" parent="." unique_id=1540902019]
@@ -150,6 +169,20 @@ offset_bottom = 669.0
 text = "Munição: 12/12"
 label_settings = SubResource("LabelSettings_qlg0r")
 
+[node name="TextureRect" type="TextureRect" parent="PlayerHud/CanvasLayer" unique_id=1682003789]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -37.0
+offset_top = -37.0
+offset_right = 37.0
+offset_bottom = 37.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_tuyoq")
+
 [node name="StairsAheadRayCast3D" type="RayCast3D" parent="." unique_id=1880824367]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1920929e-07, -0.31047985, -0.73864746)
@@ -160,12 +193,12 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9133403, 0)
 target_position = Vector3(0, -0.5, 0)
 
-[node name="FootstepEmitter" type="FmodEventEmitter3D" parent="." unique_id=584363665]
+[node name="FootstepEmitter" type="FmodEventEmitter3D" parent="." unique_id=1370062733]
 event_name = "event:/Events/Player/Footsteps"
 event_guid = "{4471b947-f185-4a6a-948f-d13b89edd99a}"
 fmod_parameters/Surfaces/id = 8794859124325520973
-fmod_parameters/Surfaces = "Stone_padrÃ£o"
-fmod_parameters/Surfaces/labels = PackedStringArray("Stone_padrÃ£o", "Grama", "Madeira", "Metal")
+fmod_parameters/Surfaces = "0"
+fmod_parameters/Surfaces/labels = PackedStringArray("0", "1", "2", "3")
 fmod_parameters/Surfaces/variant_type = 4
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.91513777, 0)
 

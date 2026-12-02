@@ -15,7 +15,7 @@ General/banks_path="res://assets/FMOD"
 [application]
 
 config/name="TCC Cyberpunk"
-run/main_scene="uid://cb8rulcaojiur"
+run/main_scene="uid://c645ra6cbwx3d"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

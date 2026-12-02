@@ -9,6 +9,12 @@ signal reload_started(reload_time: float)
 @export var shooter: Node3D
 @export var infinite_ammo: bool = false
 
+#ISSO AQUI PRECISA URGEMENTE MUDAR, TIPO ASSIM PRA ONTEM
+#ISSO AQUI NÃO SERVE MODULARMENTE É TOTALMENTE IMPROVISADO PRA ESSA 1° ENTREGA
+@export var fire_emitter: FmodEventEmitter3D
+@export var dry_fire_emitter: FmodEventEmitter3D
+@export var pistol_reload: FmodEventEmitter3D
+
 var current_weapon_model: Node3D
 var current_ammo: int
 var can_fire: bool = true
@@ -44,6 +50,7 @@ func fire() -> void:
 		
 	if current_ammo <= 0 and not infinite_ammo:
 		print("Sem munição! Aperte R pra recarregar")
+		dry_fire_emitter.play_one_shot()
 		return
 		
 	var tree = get_tree()
@@ -55,6 +62,10 @@ func fire() -> void:
 		current_ammo -= 1
 		_emit_ammo_changed()
 	print("Atirou! Munição restante: ", str(current_ammo) if not infinite_ammo else "∞")
+	
+	#ISSO AQUI É IMPROVISADO PRECISAMOS TROCAR IMEDIATAMENTE
+	if is_instance_valid(fire_emitter):
+		fire_emitter.play_one_shot()
 	
 	_check_hit()
 	
@@ -83,6 +94,7 @@ func reload() -> void:
 	is_reloading = true
 	can_fire = false
 	print("Recarregando...")
+	pistol_reload.play_one_shot()
 	reload_started.emit(current_weapon.reload_time)
 
 	await get_tree().create_timer(current_weapon.reload_time).timeout

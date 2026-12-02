@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://drurqt1xnpce0"]
+
+[ext_resource type="Texture2D" uid="uid://bmylpq4nagdft" path="res://trenchbroom/textures/Prototype_Grid_Blue_02-256x256.png" id="1_hmb3y"]
+
+[resource]
+albedo_texture = ExtResource("1_hmb3y")
+metallic_specular = 0.0
+texture_filter = 2

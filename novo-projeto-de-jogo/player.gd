@@ -36,21 +36,19 @@ const MAX_STEP_HEIGHT = 0.5
 var _snapped_to_stairs_last_frame := false
 var _last_frame_was_on_floor = -INF
 @onready var stairs_below_raycast: RayCast3D = get_node_or_null("%StairsBelowRayCast3D")
+@onready var stairs_ahead_raycast: RayCast3D = get_node_or_null("StairsAheadRayCast3D")
 
-#SONS- TESTE
+#SONS (FMOD)
+@onready var footstep_emitter: FmodEventEmitter3D = get_node_or_null("FootstepEmitter")
 @onready var jump_emitter: FmodEventEmitter3D = get_node_or_null("JumpEmitter")
 @onready var land_emitter: FmodEventEmitter3D = get_node_or_null("LandEmitter")
-const STRIDE_LENGTH = 2.5        
-const FOOTSTEP_MIN_SPEED = 0.5  
-const LANDING_MIN_SPEED = 3.0   
+const STRIDE_LENGTH = 2.5
+const FOOTSTEP_MIN_SPEED = 0.5   
+const LANDING_MIN_SPEED = 3.0    
 var _footstep_distance := 0.0
-var _position_warned := false    
 
-
-@export var footstep_event_path := "event:/Player/Footstep"  
-@export var debug_footsteps := false  
-const SURFACE_PARAM_NAME := "Surface"  
-
+@export var debug_surface := true  
+const SURFACE_PARAM_NAME := "Surfaces"
 
 const SURFACE_GROUPS := {
 	"surface_concrete": 0,
@@ -59,6 +57,7 @@ const SURFACE_GROUPS := {
 	"surface_metal": 3,
 }
 const DEFAULT_SURFACE := 0
+var current_surface: int = DEFAULT_SURFACE
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -68,6 +67,10 @@ func _ready() -> void:
 
 	if not stairs_below_raycast:
 		push_warning("StairsBelowRayCast3D não encontrado: a descida suave de escadas está desativada")
+	if not stairs_ahead_raycast:
+		push_warning("StairsAheadRayCast3D não encontrado (precisa ser filho direto do player com esse nome exato): a subida de escadas está desativada")
+	if not footstep_emitter:
+		push_warning("FootstepEmitter não encontrado: som de passos desativado")
 	if not jump_emitter:
 		push_warning("JumpEmitter não encontrado: som de pulo desativado")
 	if not land_emitter:
@@ -98,8 +101,47 @@ func _snap_down_to_stairs_check() -> void:
 			self.position.y += translate_y
 			apply_floor_snap()
 			did_snap = true
+			print("DESCEU DA ONDE MEUUUUU? DAQUI Ó: ", translate_y)
 	_snapped_to_stairs_last_frame = did_snap
 
+#FUNÇÃO QUE VERIFICA A SUBIDA DE DEGRAU/ESCADA (devolve true se subiu, e aí o move_and_slide é pulado)
+func _snap_up_stairs_check(delta: float) -> bool:
+	if not stairs_ahead_raycast:
+		return false
+	if not is_on_floor() and not _snapped_to_stairs_last_frame:
+		return false
+	#não sobe degrau se estiver subindo num pulo, e nem precisa checar se estiver parado
+	if velocity.y > 0 or (velocity * Vector3(1, 0, 1)).length() == 0:
+		return false
+
+	var expected_move_motion = velocity * Vector3(1, 0, 1) * delta
+	#posição esperada pro próximo frame, com folga em cima (2x a altura do degrau)
+	var step_pos_with_clearance = global_transform.translated(expected_move_motion + Vector3(0, MAX_STEP_HEIGHT * 2.0, 0))
+
+	#testa "caindo" dessa posição até o chão: se bater num degrau de até MAX_STEP_HEIGHT, pode subir
+	var down_check_result = PhysicsTestMotionResult3D.new()
+	if _run_body_test_motion(step_pos_with_clearance, Vector3(0, -MAX_STEP_HEIGHT * 2.0, 0), down_check_result):
+		var collider = down_check_result.get_collider()
+		if not (collider is StaticBody3D or collider is CSGShape3D):
+			return false
+
+		var step_height = ((step_pos_with_clearance.origin + down_check_result.get_travel()) - global_position).y
+		#0.01: evita tremedeira de física em degraus minúsculos
+		if step_height > MAX_STEP_HEIGHT or step_height <= 0.01 or (down_check_result.get_collision_point() - global_position).y > MAX_STEP_HEIGHT:
+			return false
+
+		#confere se em cima do degrau tem chão que não seja íngreme demais
+		stairs_ahead_raycast.global_position = down_check_result.get_collision_point() + Vector3(0, MAX_STEP_HEIGHT, 0) + expected_move_motion.normalized() * 0.1
+		stairs_ahead_raycast.force_raycast_update()
+		if stairs_ahead_raycast.is_colliding() and not is_surface_too_steep(stairs_ahead_raycast.get_collision_normal()):
+			global_position = step_pos_with_clearance.origin + down_check_result.get_travel()
+			apply_floor_snap()
+			_snapped_to_stairs_last_frame = true
+			print("SUBIU O DEGRAU! altura: ", step_height)
+			return true
+	return false
+
+#SUPERFÍCIE: sobe pelos pais do nó procurando um dos grupos de SURFACE_GROUPS
 func _surface_from_node(node: Node) -> int:
 	var current: Node = node
 	var depth := 0
@@ -111,52 +153,40 @@ func _surface_from_node(node: Node) -> int:
 		depth += 1
 	return DEFAULT_SURFACE
 
-func _get_surface_value() -> int:
-	var result := PhysicsTestMotionResult3D.new()
-	if not _run_body_test_motion(global_transform, Vector3(0, -0.3, 0), result):
-		return DEFAULT_SURFACE
+#SUPERFÍCIE: lê as colisões do próprio player no último move_and_slide.
+#Só conta colisão com CHÃO (parede e teto são ignorados) e guarda a última superfície conhecida,
+#porque o chão pode não aparecer na lista em todo frame.
+func _update_surface_from_collisions() -> void:
+	for i in get_slide_collision_count():
+		var collision := get_slide_collision(i)
+		if is_surface_too_steep(collision.get_normal()):
+			continue
 
-	var collider = result.get_collider()
-	if not (collider is Node):
-		return DEFAULT_SURFACE
+		var collider = collision.get_collider()
+		if not (collider is Node):
+			continue
 
-	var surface := _surface_from_node(collider)
-	if debug_footsteps:
-		print("[Passo] chão: ", collider.name, " | grupos: ", collider.get_groups(), " -> superfície ", surface)
-	return surface
+		var new_surface := _surface_from_node(collider)
+		if debug_surface and new_surface != current_surface:
+			print("[Superfície] ", current_surface, " -> ", new_surface, " | chão: ", collider.name)
+		current_surface = new_surface
+		return
 
-func _set_event_position(event: FmodEvent) -> void:
-	if event.has_method("set_3d_attributes"):
-		event.set_3d_attributes(global_transform)
-	elif event.has_method("set_transform_3d"):
-		event.set_transform_3d(global_transform)
-	elif event.has_method("set_node_attributes"):
-		event.set_node_attributes(self)
-	elif not _position_warned:
-		_position_warned = true
-		var candidates: Array = []
-		for method_info in event.get_method_list():
-			var method_name: String = method_info["name"]
-			if "3d" in method_name or "transform" in method_name or "attribute" in method_name or "position" in method_name:
-				candidates.append(method_name)
-		push_warning("FmodEvent sem método de posição conhecido. Métodos parecidos: " + str(candidates))
-
+#PASSO: avisa o FMOD qual é a superfície e toca
 func _play_footstep() -> void:
-	var event: FmodEvent = FmodServer.create_event_instance(footstep_event_path)
-	if not event:
-		push_warning("Evento de passo não encontrado: " + footstep_event_path)
+	if not footstep_emitter:
 		return
+	footstep_emitter.set_parameter(SURFACE_PARAM_NAME, current_surface)
+	footstep_emitter.play_one_shot()
 
-	event.set_parameter_by_name(SURFACE_PARAM_NAME, _get_surface_value())
-	_set_event_position(event)
-	event.start()
-	event.release()
-
+#PASSOS: toca um passo a cada STRIDE_LENGTH metros andados no chão
 func _footstep_check(delta: float) -> void:
-	if footstep_event_path.is_empty():
+	if not footstep_emitter:
 		return
+
 	var horizontal_speed := Vector2(velocity.x, velocity.z).length()
-	
+
+	#parado ou no ar: zera o contador já pela metade, pro primeiro passo não demorar
 	if not is_on_floor() or horizontal_speed < FOOTSTEP_MIN_SPEED:
 		_footstep_distance = STRIDE_LENGTH * 0.5
 		return
@@ -165,7 +195,8 @@ func _footstep_check(delta: float) -> void:
 	if _footstep_distance >= STRIDE_LENGTH:
 		_footstep_distance -= STRIDE_LENGTH
 		_play_footstep()
-		
+
+#POUSO: estava no ar, agora está no chão, e caiu com velocidade suficiente
 func _landing_check(was_on_floor: bool, fall_speed: float) -> void:
 	if not land_emitter:
 		return
@@ -186,28 +217,39 @@ func _unhandled_input(event):
 		rotate_y(-event.relative.x * SENSITIVITY)
 		camera.rotate_x(-event.relative.y * SENSITIVITY)
 		camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-40), deg_to_rad(60))
+		
 	if event.is_action_pressed("attack"):
 		$Components/WeaponController.fire()
+		
 	if event.is_action_pressed("reload_weapon"):
 		$Components/WeaponController.reload()
 		
 func _physics_process(delta: float) -> void:
+	#estado do chão no começo do frame (resultado do move_and_slide do frame anterior)
 	var was_on_floor := is_on_floor()
+
+	#SUBIR E DESCER ESCADA
 	if is_on_floor(): _last_frame_was_on_floor = Engine.get_physics_frames()
+	
+	#gravidade
 	if not is_on_floor():
 		velocity.y -= gravity * delta
+
+	#AQUI É O PULO
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 		if jump_emitter:
 			jump_emitter.play_one_shot()
+	
+	#AQUI É A MOVIMENTAÇÃO BASICA DE ANDAR (movido pra cima, pois a velocidade agora depende da direção)
 	var input_dir := Input.get_vector("left", "right", "up", "down")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	
-	#CORRERRRRR
+	#CORRERRRRR (e impedir correr/andar rápido de costas)
 	if isCrouching:
 		speed = crounchingSpeed
 	elif input_dir.y > 0:
-		#andando de costas
+		#andando de costas (input_dir.y positivo = segurando "down")
 		speed = BACKWARD_SPEED
 	elif Input.is_action_pressed("sprint"):
 		speed = SPRINT_SPEED
@@ -219,6 +261,7 @@ func _physics_process(delta: float) -> void:
 		if isCrouching == false:
 			movementStateChange("crouch")
 			speed = crounchingSpeed
+			print("estou furtivo igual o batman")
 			
 		elif isCrouching == true:
 			movementStateChange("uncrouch")
@@ -244,11 +287,17 @@ func _physics_process(delta: float) -> void:
 	var velocity_clamped = clamp(velocity.length(), 0.5, SPRINT_SPEED * 2)
 	var target_fov = BASE_FOV + FOV_CHANGE * velocity_clamped
 	camera.fov = lerp(camera.fov, target_fov, delta * 8.0)
+	
+	#guarda a velocidade de queda ANTES do move_and_slide (que zera velocity.y ao pousar)
 	var fall_speed := velocity.y
 	
-	move_and_slide()
+	#SUBIR ESCADA: se subiu um degrau, pula o move_and_slide desse frame (o snap já moveu o player)
+	if not _snap_up_stairs_check(delta):
+		move_and_slide()
+		_update_surface_from_collisions()
+		_snap_down_to_stairs_check()
+
 	_landing_check(was_on_floor, fall_speed)
-	_snap_down_to_stairs_check()
 	_footstep_check(delta)
 
 func _headbob(time) -> Vector3:
@@ -272,9 +321,11 @@ func movementStateChange(changeType):
 func changeCollisionShapeTo(shape):
 	match shape:
 		"crouching":
+			#Disabled == false is enabled!
 			$CrounchCollisionShape.disabled = false
 			$StandingCollisionShape.disabled = true
 		"standing":
+			#Disabled == false is enabled!
 			$StandingCollisionShape.disabled = false
 			$CrounchCollisionShape.disabled = true
 			

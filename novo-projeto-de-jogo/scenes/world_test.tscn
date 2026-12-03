@@ -217,14 +217,14 @@ uv1_triplanar = true
 albedo_texture = ExtResource("8_4bo10")
 uv1_triplanar = true
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qlg0r"]
-albedo_color = Color(0.41598046, 0.41598043, 0.4159804, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tuyoq"]
-albedo_color = Color(0, 0.43534353, 0.2562426, 1)
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fjrip"]
 albedo_color = Color(0.7390429, 0.40299445, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_667sg"]
+albedo_color = Color(0.101960786, 0.40392157, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x3w7m"]
+albedo_color = Color(0.16065332, 0.1692037, 0.1535874, 1)
 
 [node name="World_Test" type="Node3D" unique_id=1915978537]
 script = ExtResource("1_b685f")
@@ -508,23 +508,23 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.594482, 5.656098, 3.75477
 
 [node name="Sound_Test Area" type="Node3D" parent="." unique_id=1764952818]
 
-[node name="METAL" type="CSGBox3D" parent="Sound_Test Area" unique_id=2051473949 groups=["surface_metal"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.676369, 0.47446084, 23.131525)
-use_collision = true
-size = Vector3(3.4189453, 0.28125, 9.80957)
-material = SubResource("StandardMaterial3D_qlg0r")
-
-[node name="GRAMA" type="CSGBox3D" parent="Sound_Test Area" unique_id=81901445 groups=["surface_grass"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.004128, 0.8148575, 23.131525)
-use_collision = true
-size = Vector3(3.4189453, 0.28125, 9.80957)
-material = SubResource("StandardMaterial3D_tuyoq")
-
 [node name="MADEIRA" type="CSGBox3D" parent="Sound_Test Area" unique_id=1592037577 groups=["surface_wood"]]
-transform = Transform3D(0.9999808, 0.006192588, 0, -0.006192588, 0.9999808, 0, 0, 0, 1, 20.711119, 0.6791918, 23.131525)
+transform = Transform3D(0.9999808, 0.006192588, 0, -0.006192588, 0.9999808, 0, 0, 0, 1, 27.096458, -0.10893342, 26.482645)
 use_collision = true
-size = Vector3(3.4189453, 0.28125, 9.80957)
+size = Vector3(6, 0.28125, 10)
 material = SubResource("StandardMaterial3D_fjrip")
+
+[node name="MADEIRA2" type="CSGBox3D" parent="Sound_Test Area" unique_id=536203091 groups=["surface_grass"]]
+transform = Transform3D(0.9999808, 0.006192588, 0, -0.006192588, 0.9999808, 0, 0, 0, 1, 33.09646, -0.050559912, 26.482645)
+use_collision = true
+size = Vector3(6, 0.28125, 10)
+material = SubResource("StandardMaterial3D_667sg")
+
+[node name="MADEIRA3" type="CSGBox3D" parent="Sound_Test Area" unique_id=59374142 groups=["surface_metal"]]
+transform = Transform3D(0.9999808, 0.006192588, 0, -0.006192588, 0.9999808, 0, 0, 0, 1, 39.09646, -0.050559912, 26.482645)
+use_collision = true
+size = Vector3(6, 0.28125, 10)
+material = SubResource("StandardMaterial3D_x3w7m")
 
 [connection signal="body_entered" from="Gym Principal/button_pillar/Area3D" to="." method="_on_area_3d_body_entered"]
 [connection signal="body_exited" from="Gym Principal/button_pillar/Area3D" to="." method="_on_area_3d_body_exited"]

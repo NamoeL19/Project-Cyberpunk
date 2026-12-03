@@ -99,21 +99,6 @@ target_position = Vector3(0, -1, -100)
 collision_mask = 3
 collide_with_areas = true
 
-[node name="GunshotEmitter" type="FmodEventEmitter3D" parent="head/Camera3D/RayCast3D" unique_id=1126516187]
-event_name = "event:/Events/Player/Gunshot"
-event_guid = "{f1f0b30b-e268-477b-9734-ff210512da05}"
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.40999568, -0.39109862, -0.36881828)
-
-[node name="GunDryFireEmitter" type="FmodEventEmitter3D" parent="head/Camera3D/RayCast3D" unique_id=1418439549]
-event_name = "event:/Events/Player/GunDryFire"
-event_guid = "{21292317-d552-45ad-82f2-9da7919fe851}"
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.40999568, -0.39109862, -0.36881828)
-
-[node name="GunReloadEmitter" type="FmodEventEmitter3D" parent="head/Camera3D/RayCast3D" unique_id=1941617899]
-event_name = "event:/Events/Player/GunReload"
-event_guid = "{7ccf8b36-5c98-49bd-bf0b-a976cc61d17c}"
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.40999568, -0.39109862, -0.36881828)
-
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=566155448]
 libraries/ = SubResource("AnimationLibrary_qhqgy")
 
@@ -137,18 +122,15 @@ shape = SubResource("BoxShape3D_g4v7s")
 
 [node name="HealthComponent" type="Node" parent="Components" unique_id=44574406]
 script = ExtResource("3_dqkch")
-max_health = 50
+max_health = 200
 metadata/_custom_type_script = "uid://c8mf3fmtgf5j3"
 
-[node name="WeaponController" type="Node" parent="Components" unique_id=465992568 node_paths=PackedStringArray("weapon_model_parent", "muzzle_raycast", "shooter", "fire_emitter", "dry_fire_emitter", "pistol_reload")]
+[node name="WeaponController" type="Node" parent="Components" unique_id=465992568 node_paths=PackedStringArray("weapon_model_parent", "muzzle_raycast", "shooter")]
 script = ExtResource("4_qlg0r")
 current_weapon = ExtResource("5_tuyoq")
 weapon_model_parent = NodePath("../../head/Camera3D")
 muzzle_raycast = NodePath("../../head/Camera3D/RayCast3D")
 shooter = NodePath("../..")
-fire_emitter = NodePath("../../head/Camera3D/RayCast3D/GunshotEmitter")
-dry_fire_emitter = NodePath("../../head/Camera3D/RayCast3D/GunDryFireEmitter")
-pistol_reload = NodePath("../../head/Camera3D/RayCast3D/GunReloadEmitter")
 metadata/_custom_type_script = "uid://dqpm2d1g275fs"
 
 [node name="PlayerHud" type="Node" parent="." unique_id=1540902019]

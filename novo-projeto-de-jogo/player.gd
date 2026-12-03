@@ -52,14 +52,17 @@ const LANDING_MIN_SPEED = 3.0
 var _footstep_distance := 0.0
 
 @export var debug_surface := true  
-const SURFACE_PARAM_NAME := "Surfaces"
+const SURFACE_PARAM_NAME := "SurfaceType"   # igualzinho ao nome no FMOD
 
+# índice interno de cada superfície (mesma ordem do FMOD)
 const SURFACE_GROUPS := {
 	"surface_concrete": 0,
-	"surface_grass": 1,
-	"surface_wood": 2,
-	"surface_metal": 3,
+	"surface_wood": 1,
+	"surface_metal": 2,
+	"surface_grass": 3,
 }
+# valor enviado ao FMOD = centro de cada trecho da timeline
+const SURFACE_PARAM_VALUES := [0.1, 0.3, 0.5, 0.7]  # concreto, madeira, metal, grama
 const DEFAULT_SURFACE := 0
 var current_surface: int = DEFAULT_SURFACE
 
@@ -180,25 +183,25 @@ func _update_surface_from_collisions() -> void:
 func _play_footstep() -> void:
 	if not footstep_emitter:
 		return
-	footstep_emitter.set_parameter(SURFACE_PARAM_NAME, current_surface)
-	footstep_emitter.play_one_shot()
+	footstep_emitter.set_parameter(SURFACE_PARAM_NAME, SURFACE_PARAM_VALUES[current_surface])
+	footstep_emitter.play()
 
-#PASSOS: toca um passo a cada STRIDE_LENGTH metros andados no chão
-func _footstep_check(delta: float) -> void:
+var _last_step_index := 0
+
+#PASSOS: toca no ponto mais baixo do head bob (seno no mínimo), sincronizado com a câmera
+func _footstep_check() -> void:
 	if not footstep_emitter:
 		return
 
-	var horizontal_speed := Vector2(velocity.x, velocity.z).length()
+	var phase: float = t_bob * BOB_FREQ
+	#o índice aumenta em 1 toda vez que o seno passa pelo mínimo (3π/2 + 2πk)
+	var step_index: int = int(floor((phase + PI / 2.0) / TAU))
 
-	#parado ou no ar: zera o contador já pela metade, pro primeiro passo não demorar
-	if not is_on_floor() or horizontal_speed < FOOTSTEP_MIN_SPEED:
-		_footstep_distance = STRIDE_LENGTH * 0.5
-		return
-
-	_footstep_distance += horizontal_speed * delta
-	if _footstep_distance >= STRIDE_LENGTH:
-		_footstep_distance -= STRIDE_LENGTH
-		_play_footstep()
+	if step_index != _last_step_index:
+		_last_step_index = step_index
+		var horizontal_speed := Vector2(velocity.x, velocity.z).length()
+		if is_on_floor() and horizontal_speed >= FOOTSTEP_MIN_SPEED:
+			_play_footstep()
 
 #POUSO: estava no ar, agora está no chão, e caiu com velocidade suficiente
 func _landing_check(was_on_floor: bool, fall_speed: float) -> void:
@@ -302,7 +305,7 @@ func _physics_process(delta: float) -> void:
 		_snap_down_to_stairs_check()
 
 	_landing_check(was_on_floor, fall_speed)
-	_footstep_check(delta)
+	_footstep_check()
 
 func _headbob(time) -> Vector3:
 	var pos = Vector3.ZERO

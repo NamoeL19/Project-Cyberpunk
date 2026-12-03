@@ -243,3 +243,10 @@ mesh = SubResource("ArrayMesh_or3ov")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Guns" unique_id=1336076861]
 libraries/ = SubResource("AnimationLibrary_b32xc")
+
+[node name="WeaponSoundEmitter" type="FmodEventEmitter3D" parent="Guns" unique_id=1418813584]
+event_name = "event:/Weapons/Pistol/PistolEvents"
+event_guid = "{a65e310e-c14d-4d9c-bd79-6526caa26ccb}"
+fmod_parameters/PistolType/id = 5060292042328561110
+fmod_parameters/PistolType = 0.0
+fmod_parameters/PistolType/variant_type = 3

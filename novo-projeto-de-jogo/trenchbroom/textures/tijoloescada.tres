@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://docrs1shfcrkg"]
+
+[ext_resource type="Texture2D" uid="uid://cult4njbrso1p" path="res://trenchbroom/textures/tijoloescada.jpg" id="1_hme3x"]
+
+[resource]
+albedo_texture = ExtResource("1_hme3x")
+metallic_specular = 0.0
+texture_filter = 2

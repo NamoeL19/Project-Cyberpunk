@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c8cgtg87xr263"]
+
+[ext_resource type="Texture2D" uid="uid://dd2oqml8ky3it" path="res://trenchbroom/textures/asfalto.png" id="1_bmdbf"]
+
+[resource]
+albedo_texture = ExtResource("1_bmdbf")
+metallic_specular = 0.0
+texture_filter = 2

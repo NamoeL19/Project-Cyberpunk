@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://4d4ok4tujhta"]
+
+[ext_resource type="Texture2D" uid="uid://but7f1mnda537" path="res://trenchbroom/textures/portapixel.png" id="1_webax"]
+
+[resource]
+albedo_texture = ExtResource("1_webax")
+metallic_specular = 0.0
+texture_filter = 2

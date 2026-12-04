@@ -67,7 +67,15 @@ font_size = 100
 
 [sub_resource type="LabelSettings" id="LabelSettings_57qmd"]
 font = ExtResource("8_ur7pv")
-font_size = 88
+font_size = 100
+
+[sub_resource type="LabelSettings" id="LabelSettings_ur7pv"]
+font = ExtResource("8_ur7pv")
+font_size = 100
+
+[sub_resource type="LabelSettings" id="LabelSettings_y4r1p"]
+font = ExtResource("8_ur7pv")
+font_size = 100
 
 [sub_resource type="LabelSettings" id="LabelSettings_qhqgy"]
 font_size = 38
@@ -161,8 +169,8 @@ metadata/_custom_type_script = "uid://y3q0ubdiluvp"
 [node name="CanvasLayer" type="CanvasLayer" parent="PlayerHud" unique_id=1885249134]
 
 [node name="Group4Copy_0,5x" type="Sprite2D" parent="PlayerHud/CanvasLayer" unique_id=1701384854]
-position = Vector2(1171, 150.00002)
-scale = Vector2(0.17322452, 0.15246771)
+position = Vector2(1141.625, 137.64064)
+scale = Vector2(0.22960655, 0.13917091)
 texture = ExtResource("7_smehm")
 
 [node name="Label" type="Label" parent="PlayerHud/CanvasLayer/Group4Copy_0,5x" unique_id=1036133437]
@@ -175,13 +183,34 @@ text = "QuestLine"
 label_settings = SubResource("LabelSettings_yf5fn")
 
 [node name="Label2" type="Label" parent="PlayerHud/CanvasLayer/Group4Copy_0,5x" unique_id=933841688]
-offset_left = -357.917
-offset_top = -734.58185
-offset_right = 479.083
-offset_bottom = -513.58185
-text = "Entre dentro do 
-Galpão"
+offset_left = -290.17035
+offset_top = -658.47546
+offset_right = 436.82965
+offset_bottom = -409.47546
+text = "Entre dentro 
+do Galpão"
 label_settings = SubResource("LabelSettings_57qmd")
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="PlayerHud/CanvasLayer/Group4Copy_0,5x" unique_id=935768001]
+offset_left = -327.7231
+offset_top = -220.16556
+offset_right = 469.2769
+offset_bottom = 28.834442
+text = "Colete o cartão
+de acesso"
+label_settings = SubResource("LabelSettings_ur7pv")
+horizontal_alignment = 1
+
+[node name="Label4" type="Label" parent="PlayerHud/CanvasLayer/Group4Copy_0,5x" unique_id=573516819]
+offset_left = -329.36783
+offset_top = 289.99854
+offset_right = 473.63217
+offset_bottom = 664.99854
+text = "Abre a porta
+no andar de
+baixo"
+label_settings = SubResource("LabelSettings_y4r1p")
 horizontal_alignment = 1
 
 [node name="HealthLabel" type="Label" parent="PlayerHud/CanvasLayer" unique_id=90397821]
@@ -189,7 +218,7 @@ offset_left = 28.0
 offset_top = 622.0
 offset_right = 171.0
 offset_bottom = 675.0
-text = "Vida: 50"
+text = "Vida: 200"
 label_settings = SubResource("LabelSettings_qhqgy")
 
 [node name="AmmoLabel" type="Label" parent="PlayerHud/CanvasLayer" unique_id=1557111098]

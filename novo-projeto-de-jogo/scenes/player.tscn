@@ -67,15 +67,15 @@ font_size = 100
 
 [sub_resource type="LabelSettings" id="LabelSettings_57qmd"]
 font = ExtResource("8_ur7pv")
-font_size = 100
+font_size = 102
 
 [sub_resource type="LabelSettings" id="LabelSettings_ur7pv"]
 font = ExtResource("8_ur7pv")
-font_size = 100
+font_size = 152
 
 [sub_resource type="LabelSettings" id="LabelSettings_y4r1p"]
 font = ExtResource("8_ur7pv")
-font_size = 100
+font_size = 138
 
 [sub_resource type="LabelSettings" id="LabelSettings_qhqgy"]
 font_size = 38
@@ -210,6 +210,50 @@ offset_bottom = 664.99854
 text = "Abre a porta
 no andar de
 baixo"
+label_settings = SubResource("LabelSettings_y4r1p")
+horizontal_alignment = 1
+
+[node name="Group4Copy_0,5x2" type="Sprite2D" parent="PlayerHud/CanvasLayer" unique_id=768731934]
+position = Vector2(96.218735, 94.7852)
+scale = Vector2(0.18576059, 0.08952642)
+texture = ExtResource("7_smehm")
+
+[node name="Label" type="Label" parent="PlayerHud/CanvasLayer/Group4Copy_0,5x2" unique_id=1010265897]
+offset_left = -491.0554
+offset_top = 806.6312
+offset_right = -94.05539
+offset_bottom = 929.6312
+rotation = -1.5707964
+text = "Tutorial"
+label_settings = SubResource("LabelSettings_yf5fn")
+
+[node name="Label2" type="Label" parent="PlayerHud/CanvasLayer/Group4Copy_0,5x2" unique_id=246482740]
+offset_left = -329.55716
+offset_top = -701.3036
+offset_right = 469.44284
+offset_bottom = -452.3036
+text = "W A S D
+movimentação"
+label_settings = SubResource("LabelSettings_57qmd")
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="PlayerHud/CanvasLayer/Group4Copy_0,5x2" unique_id=675190336]
+offset_left = -329.5572
+offset_top = -153.97916
+offset_right = 467.4428
+offset_bottom = 95.02084
+text = "\"E\"
+Interação"
+label_settings = SubResource("LabelSettings_ur7pv")
+horizontal_alignment = 1
+
+[node name="Label4" type="Label" parent="PlayerHud/CanvasLayer/Group4Copy_0,5x2" unique_id=1322036951]
+offset_left = -329.55716
+offset_top = 426.85498
+offset_right = 473.44284
+offset_bottom = 801.855
+text = "\"C\"
+Agachar"
 label_settings = SubResource("LabelSettings_y4r1p")
 horizontal_alignment = 1
 

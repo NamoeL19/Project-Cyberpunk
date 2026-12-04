@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bbo7buxmdafdx"]
+
+[ext_resource type="Texture2D" uid="uid://bwfb3u1d6gf2s" path="res://trenchbroom/textures/escadamarmorepixel.png" id="1_rcxjk"]
+
+[resource]
+albedo_texture = ExtResource("1_rcxjk")
+metallic_specular = 0.0
+texture_filter = 2

@@ -56,7 +56,6 @@ size = Vector3(0.29907227, 0.17993164, 0.35327148)
 
 [node name="AcessCard" type="Area3D" unique_id=1326699590]
 script = ExtResource("1_cxndx")
-key_id = "acess_card1"
 
 [node name="Cube" type="MeshInstance3D" parent="." unique_id=629854866]
 mesh = SubResource("ArrayMesh_57m60")
@@ -69,3 +68,5 @@ debug_color = Color(0.96573776, 0, 0.4877988, 0.41960785)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=290364372]
 shape = SubResource("BoxShape3D_g4v7s")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

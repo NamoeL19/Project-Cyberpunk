@@ -5,7 +5,10 @@
 [ext_resource type="Script" uid="uid://c8mf3fmtgf5j3" path="res://scripts/components/health_component.gd" id="3_dqkch"]
 [ext_resource type="Script" uid="uid://dqpm2d1g275fs" path="res://assets/weapons/scripts/weapon_controller.gd" id="4_qlg0r"]
 [ext_resource type="Resource" uid="uid://c7ngle4eh2gaf" path="res://assets/weapons/recourses/pistol.tres" id="5_tuyoq"]
-[ext_resource type="Texture2D" uid="uid://b8ug5xnmdfpul" path="res://placeholders/kenney_crosshair-pack/PNG/Outline/crosshair-140.png" id="6_tuyoq"]
+[ext_resource type="Script" uid="uid://y3q0ubdiluvp" path="res://scripts/components/keyitem_component.gd" id="6_fjrip"]
+[ext_resource type="Texture2D" uid="uid://behhwvcd440ax" path="res://placeholders/Crosshair/crosshair-140.png" id="7_fjrip"]
+[ext_resource type="Texture2D" uid="uid://brieclyucdwos" path="res://placeholders/HUD/Group 4 copy@0,5x.png" id="7_smehm"]
+[ext_resource type="FontFile" uid="uid://bcend0cfurk24" path="res://placeholders/fonts/Nasalization Rg.otf" id="8_ur7pv"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_g4v7s"]
 radius = 0.4
@@ -58,6 +61,14 @@ height = 1.2996094
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 size = Vector3(0.8, 1.8000001, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_yf5fn"]
+font = ExtResource("8_ur7pv")
+font_size = 100
+
+[sub_resource type="LabelSettings" id="LabelSettings_57qmd"]
+font = ExtResource("8_ur7pv")
+font_size = 88
+
 [sub_resource type="LabelSettings" id="LabelSettings_qhqgy"]
 font_size = 38
 font_color = Color(1, 0.14509805, 0.09019608, 1)
@@ -73,6 +84,14 @@ font_color = Color(0, 1, 1, 1)
 shadow_size = 7
 shadow_color = Color(0, 0, 0, 0.4627451)
 shadow_offset = Vector2(2.9, 2.885)
+
+[sub_resource type="LabelSettings" id="LabelSettings_g4v7s"]
+font_size = 35
+outline_size = 11
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 0
+shadow_color = Color(0, 0, 0, 0.1882353)
+shadow_offset = Vector2(-2.28, 6.66)
 
 [node name="player" type="CharacterBody3D" unique_id=43849580 node_paths=PackedStringArray("hurt_audio", "dead_audio") groups=["player"]]
 script = ExtResource("1_3vyb7")
@@ -133,9 +152,37 @@ muzzle_raycast = NodePath("../../head/Camera3D/RayCast3D")
 shooter = NodePath("../..")
 metadata/_custom_type_script = "uid://dqpm2d1g275fs"
 
+[node name="KeyItemComponent" type="Node" parent="Components" unique_id=1012000908]
+script = ExtResource("6_fjrip")
+metadata/_custom_type_script = "uid://y3q0ubdiluvp"
+
 [node name="PlayerHud" type="Node" parent="." unique_id=1540902019]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="PlayerHud" unique_id=1885249134]
+
+[node name="Group4Copy_0,5x" type="Sprite2D" parent="PlayerHud/CanvasLayer" unique_id=1701384854]
+position = Vector2(1171, 150.00002)
+scale = Vector2(0.17322452, 0.15246771)
+texture = ExtResource("7_smehm")
+
+[node name="Label" type="Label" parent="PlayerHud/CanvasLayer/Group4Copy_0,5x" unique_id=1036133437]
+offset_left = -490.6926
+offset_top = 878.8745
+offset_right = 46.307404
+offset_bottom = 1025.8745
+rotation = -1.5707964
+text = "QuestLine"
+label_settings = SubResource("LabelSettings_yf5fn")
+
+[node name="Label2" type="Label" parent="PlayerHud/CanvasLayer/Group4Copy_0,5x" unique_id=933841688]
+offset_left = -357.917
+offset_top = -734.58185
+offset_right = 479.083
+offset_bottom = -513.58185
+text = "Entre dentro do 
+Galpão"
+label_settings = SubResource("LabelSettings_57qmd")
+horizontal_alignment = 1
 
 [node name="HealthLabel" type="Label" parent="PlayerHud/CanvasLayer" unique_id=90397821]
 offset_left = 28.0
@@ -165,7 +212,24 @@ offset_right = 37.0
 offset_bottom = 37.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("6_tuyoq")
+texture = ExtResource("7_fjrip")
+
+[node name="Label" type="Label" parent="PlayerHud/CanvasLayer" unique_id=48951227]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -168.0
+offset_top = -317.0
+offset_right = 168.0
+offset_bottom = -268.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Press \"E\" to interact"
+label_settings = SubResource("LabelSettings_g4v7s")
+horizontal_alignment = 1
 
 [node name="StairsAheadRayCast3D" type="RayCast3D" parent="." unique_id=1880824367]
 unique_name_in_owner = true

@@ -1,6 +1,6 @@
 extends Area3D
 
-@export var key_id := "chave_azul"
+@export var key_id := ""
 
 func _on_body_entered(body: Node3D) -> void:
 	if not body.is_in_group("player"):

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://lkw0rvqg5gdu" path="res://assets/AssetsScripts/acess_card.gd" id="1_cxndx"]
 [ext_resource type="Texture2D" uid="uid://b1cu4578ks0cf" path="res://assets/Models/acess_card_Untitled Design (2).png" id="2_quqb4"]
 [ext_resource type="Texture2D" uid="uid://bwh0wyysdotqh" path="res://assets/Models/acess_card_roughness.png" id="3_bbwm4"]
+[ext_resource type="Texture2D" uid="uid://qtivof7dy6u2" path="res://placeholders/ControllerIcons/keyboard_e_outline.png" id="4_quqb4"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i7vjv"]
 resource_name = "Material.001"
@@ -69,4 +70,10 @@ debug_color = Color(0.96573776, 0, 0.4877988, 0.41960785)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=290364372]
 shape = SubResource("BoxShape3D_g4v7s")
 
+[node name="Icone_de_interação" type="Sprite3D" parent="." unique_id=117877788]
+transform = Transform3D(0.115, 0, 0, 0, 0.115, 0, 0, 0, 0.115, 0, 0.058519065, 0)
+billboard = 1
+texture = ExtResource("4_quqb4")
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

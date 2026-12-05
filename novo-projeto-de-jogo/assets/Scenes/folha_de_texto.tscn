@@ -1,0 +1,109 @@
+[gd_scene format=4 uid="uid://ud76e31ytmua"]
+
+[ext_resource type="Script" uid="uid://c0sxr84yq3bvj" path="res://assets/AssetsScripts/quadro_de_texto.gd" id="1_mdwrn"]
+[ext_resource type="Texture2D" uid="uid://qtivof7dy6u2" path="res://placeholders/ControllerIcons/keyboard_e_outline.png" id="2_rudf0"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(1, 0.10949707, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cjcue"]
+resource_name = "Material.035"
+cull_mode = 2
+albedo_color = Color(0.9063318, 0.8722318, 0.83586806, 1)
+roughness = 0.6
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_tnau1"]
+_surfaces = [{
+"aabb": AABB(-1, -1, 0, 2, 2, 1e-05),
+"format": 34359742465,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"name": "Material.035",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AACAvwAAgL8AAAAAAACAPwAAgD8AAAAAAACAPwAAgL8AAAAAAACAvwAAgD8AAAAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_5gx0b"]
+resource_name = "Sketchfab_Scene_Cube_018_0"
+_surfaces = [{
+"aabb": AABB(-1, -1, 0, 2, 2, 1e-05),
+"format": 34359742471,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"material": SubResource("StandardMaterial3D_cjcue"),
+"name": "Material.035",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AACAvwAAgL8AAAAAAACAPwAAgD8AAAAAAACAPwAAgL8AAAAAAACAvwAAgD8AAAAA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AIA=")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_tnau1")
+
+[node name="folha_de_texto" type="Area3D" unique_id=2135259074]
+script = ExtResource("1_mdwrn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1066648766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04083252, 0)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="Cube_018" type="Node3D" parent="." unique_id=1969637337]
+transform = Transform3D(-0.10735, -0.10407615, -1.6745241e-09, 0, -7.9980955e-09, 0.06735, -0.07423999, 0.15049267, 2.4213387e-09, 0, 0, 0)
+
+[node name="Cube_018_0" type="MeshInstance3D" parent="Cube_018" unique_id=1970424888]
+mesh = SubResource("ArrayMesh_5gx0b")
+
+[node name="Icone_de_interação" type="Sprite3D" parent="." unique_id=625544373]
+transform = Transform3D(0.405, 0, 0, 0, 0.405, 0, 0, 0, 0.405, 0, 0.23017046, 0)
+billboard = 1
+texture = ExtResource("2_rudf0")
+
+[node name="Popup" type="CanvasLayer" parent="." unique_id=771492696]
+layer = 20
+
+[node name="Popup" type="Control" parent="Popup" unique_id=1272521166]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Popup/Popup" unique_id=1890404325]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1230.0
+offset_bottom = 679.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.22352941, 0.22352941, 0.22352941, 0.5568628)
+
+[node name="TextureRect" type="TextureRect" parent="Popup/Popup" unique_id=541250136]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 618.0
+offset_top = 364.0
+offset_right = 618.0
+offset_bottom = 364.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="Popup/Popup" unique_id=551493552]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 634.0
+offset_right = 172.0
+offset_bottom = 695.0
+theme_override_font_sizes/font_size = 38
+text = "Fechar"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

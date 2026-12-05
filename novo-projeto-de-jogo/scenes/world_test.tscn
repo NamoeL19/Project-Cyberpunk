@@ -17,6 +17,8 @@
 [ext_resource type="PackedScene" uid="uid://dduxdgenljyjc" path="res://scenes/enemy_1.tscn" id="10_6qtqi"]
 [ext_resource type="Texture2D" uid="uid://c35n1t0y08yh5" path="res://placeholders/button_pillar_greybox_red_grid.png" id="10_b685f"]
 [ext_resource type="Script" uid="uid://cn8kdo1ps3mu3" path="res://scripts/components/hitbox_component.gd" id="10_d357a"]
+[ext_resource type="PackedScene" uid="uid://8i2vgiyhcp2q" path="res://assets/Scenes/quadro_de_texto.tscn" id="18_3oxe2"]
+[ext_resource type="Texture2D" uid="uid://qbd5p83773vr" path="res://placeholders/ControllerIcons/keyboard-&-mouse_sheet_default.png" id="19_qw05f"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_o8rpv"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -525,6 +527,10 @@ transform = Transform3D(0.9999808, 0.006192588, 0, -0.006192588, 0.9999808, 0, 0
 use_collision = true
 size = Vector3(6, 0.28125, 10)
 material = SubResource("StandardMaterial3D_x3w7m")
+
+[node name="QuadroDeTexto" parent="." unique_id=1296738654 instance=ExtResource("18_3oxe2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.039864, 1.5778902, 6.8674)
+note_image = ExtResource("19_qw05f")
 
 [connection signal="body_entered" from="Gym Principal/button_pillar/Area3D" to="." method="_on_area_3d_body_entered"]
 [connection signal="body_exited" from="Gym Principal/button_pillar/Area3D" to="." method="_on_area_3d_body_exited"]

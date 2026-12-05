@@ -62,8 +62,11 @@
 [ext_resource type="PackedScene" uid="uid://8i2vgiyhcp2q" path="res://assets/Scenes/quadro_de_texto.tscn" id="59_y73h4"]
 [ext_resource type="Texture2D" uid="uid://dhyc40fuiv78a" path="res://assets/Models/computer_Plastic012A_1K-JPG_NormalGL.jpg" id="60_vjklx"]
 [ext_resource type="PackedScene" uid="uid://ud76e31ytmua" path="res://assets/Scenes/folha_de_texto.tscn" id="61_vjklx"]
+[ext_resource type="Texture2D" uid="uid://b3n274okkx32n" path="res://placeholders/Add a heading (1).png" id="62_noyxt"]
 [ext_resource type="Texture2D" uid="uid://ntv0ytkx1jv6" path="res://assets/Models/predio/modern_night_building_game-ready_0.png" id="63_4x4ny"]
 [ext_resource type="Texture2D" uid="uid://cgtdf77ptibf8" path="res://assets/Models/predio/modern_night_building_game-ready_1.jpg" id="64_nlewy"]
+[ext_resource type="Texture2D" uid="uid://dd86cjb4d7djj" path="res://placeholders/Add a heading (2).png" id="64_si6rx"]
+[ext_resource type="Texture2D" uid="uid://dp2vrqwd3luky" path="res://placeholders/Add a heading.png" id="65_2msp3"]
 [ext_resource type="Texture2D" uid="uid://dnd118ppvw2ji" path="res://assets/Models/predio/modern_night_building_game-ready_2.png" id="65_a1ics"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_g4v7s"]
@@ -4933,95 +4936,41 @@ light_indirect_energy = 0.0
 omni_range = 21.513
 omni_attenuation = 0.53
 
-[node name="SpotLight3D2" type="SpotLight3D" parent="luzes" unique_id=573195873]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 9.439522, 10.024001, 20.741264)
-light_color = Color(1, 0.67058825, 0.15686275, 1)
+[node name="OmniLight3D4" type="OmniLight3D" parent="luzes" unique_id=663325983]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.437936, 9.628874, 20.374481)
+light_color = Color(0.97633404, 0.5376475, 3.85046e-07, 1)
 light_energy = 16.0
-light_indirect_energy = 0.9
-distance_fade_enabled = true
-spot_range = 4096.0
-spot_angle = 71.47
+omni_range = 32.02466
 
-[node name="SpotLight3D4" type="SpotLight3D" parent="luzes" unique_id=141116228]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 5.112996, 10.024001, 51.047997)
-light_color = Color(1, 0.67058825, 0.15686275, 1)
+[node name="OmniLight3D14" type="OmniLight3D" parent="luzes" unique_id=305071232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.437936, 9.628874, 10.323814)
+light_color = Color(0.97633404, 0.5376475, 3.85046e-07, 1)
 light_energy = 16.0
-light_indirect_energy = 0.9
-distance_fade_enabled = true
-spot_range = 4096.0
-spot_angle = 71.47
+omni_range = 32.02466
 
-[node name="SpotLight3D5" type="SpotLight3D" parent="luzes" unique_id=1976667137]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 31.528944, 10.024001, 63.411316)
-light_color = Color(1, 0.67058825, 0.15686275, 1)
+[node name="OmniLight3D15" type="OmniLight3D" parent="luzes" unique_id=614047108]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.372532, 10.25922, 51.4796)
+light_color = Color(0.97633404, 0.5376475, 3.85046e-07, 1)
 light_energy = 16.0
-light_indirect_energy = 0.9
-distance_fade_enabled = true
-spot_range = 4096.0
-spot_angle = 71.47
+omni_range = 32.02466
 
-[node name="SpotLight3D9" type="SpotLight3D" parent="luzes" unique_id=326131047]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -26.629137, 9.71889, 63.411316)
-light_color = Color(1, 0.67058825, 0.15686275, 1)
+[node name="OmniLight3D18" type="OmniLight3D" parent="luzes" unique_id=33873231]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2553196, 10.25922, 86.037285)
+light_color = Color(0.97633404, 0.5376475, 3.85046e-07, 1)
 light_energy = 16.0
-light_indirect_energy = 0.9
-distance_fade_enabled = true
-spot_range = 4096.0
-spot_angle = 71.47
+omni_range = 32.02466
 
-[node name="SpotLight3D10" type="SpotLight3D" parent="luzes" unique_id=581888010]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -35.86988, 10.024001, 63.411316)
-light_color = Color(1, 0.67058825, 0.15686275, 1)
+[node name="OmniLight3D16" type="OmniLight3D" parent="luzes" unique_id=1601133986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.46915, 9.712755, 63.18913)
+light_color = Color(0.97633404, 0.5376475, 3.85046e-07, 1)
 light_energy = 16.0
-light_indirect_energy = 0.9
-distance_fade_enabled = true
-spot_range = 4096.0
-spot_angle = 71.47
+omni_range = 32.02466
 
-[node name="SpotLight3D6" type="SpotLight3D" parent="luzes" unique_id=1807072539]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 41.484642, 10.024001, 63.411316)
-light_color = Color(1, 0.67058825, 0.15686275, 1)
+[node name="OmniLight3D17" type="OmniLight3D" parent="luzes" unique_id=1640784975]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.270367, 9.712755, 63.18913)
+light_color = Color(0.97633404, 0.5376475, 3.85046e-07, 1)
 light_energy = 16.0
-light_indirect_energy = 0.9
-distance_fade_enabled = true
-spot_range = 4096.0
-spot_angle = 71.47
-
-[node name="SpotLight3D7" type="SpotLight3D" parent="luzes" unique_id=677045528]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 9.488379, 10.024001, 112.53398)
-light_color = Color(1, 0.67058825, 0.15686275, 1)
-light_energy = 16.0
-light_indirect_energy = 0.9
-distance_fade_enabled = true
-spot_range = 4096.0
-spot_angle = 71.47
-
-[node name="SpotLight3D8" type="SpotLight3D" parent="luzes" unique_id=935625867]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 9.488379, 10.024001, 121.84472)
-light_color = Color(1, 0.67058825, 0.15686275, 1)
-light_energy = 16.0
-light_indirect_energy = 0.9
-distance_fade_enabled = true
-spot_range = 4096.0
-spot_angle = 71.47
-
-[node name="SpotLight3D11" type="SpotLight3D" parent="luzes" unique_id=162788921]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 5.076636, 9.66151, 87.178085)
-light_color = Color(1, 0.67058825, 0.15686275, 1)
-light_energy = 16.0
-light_indirect_energy = 0.9
-distance_fade_enabled = true
-spot_range = 4096.0
-spot_angle = 71.47
-
-[node name="SpotLight3D3" type="SpotLight3D" parent="luzes" unique_id=514420782]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 9.439522, 10.024001, 10.604373)
-light_color = Color(1, 0.67058825, 0.15686275, 1)
-light_energy = 16.0
-light_indirect_energy = 0.9
-distance_fade_enabled = true
-spot_range = 4096.0
-spot_angle = 71.47
+omni_range = 32.02466
 
 [node name="gondolas" type="Node3D" parent="." unique_id=1506184380]
 transform = Transform3D(1, 0, 0, 0, 2.220446e-16, 1, 0, -1, 2.220446e-16, 26.08642, 1.1896479, 67.70562)
@@ -5912,9 +5861,11 @@ mesh = SubResource("ArrayMesh_1nfo0")
 
 [node name="folha_de_texto" parent="salas/sala1" unique_id=2135259074 instance=ExtResource("61_vjklx")]
 transform = Transform3D(-0.19879682, 0, -1.4817235, 0, 1.495, 0, 1.4817235, 0, -0.19879682, -7.100565, 1.1653241, 64.503296)
+note_image = ExtResource("62_noyxt")
 
 [node name="QuadroDeTexto" parent="salas/sala1" unique_id=1296738654 instance=ExtResource("59_y73h4")]
 transform = Transform3D(-0.68, 0, -5.9447487e-08, 0, 0.68000007, 0, 5.9447487e-08, 0, -0.68, -8.477272, 2.4117274, 67.35569)
+note_image = ExtResource("64_si6rx")
 
 [node name="sala2" type="Node3D" parent="salas" unique_id=1649999845]
 
@@ -6373,6 +6324,7 @@ shape = SubResource("ConcavePolygonShape3D_2msp3")
 
 [node name="folha_de_texto" parent="salas" unique_id=40061580 instance=ExtResource("61_vjklx")]
 transform = Transform3D(1.5221279, 0, -0.67479736, 0, 1.665, 0, 0.67479736, 0, 1.5221279, 11.625522, -2.1768994, 65.15025)
+note_image = ExtResource("65_2msp3")
 
 [node name="predios" type="Node3D" parent="." unique_id=1264564084]
 

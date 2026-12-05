@@ -1,0 +1,492 @@
+[gd_scene format=4 uid="uid://b5gr2wm5gf6k4"]
+
+[ext_resource type="Texture2D" uid="uid://bai8nff664t4o" path="res://assets/Models/buildings2/modern_night_building_game-ready_0.png" id="1_asy23"]
+[ext_resource type="Texture2D" uid="uid://bwa2wwn3x168m" path="res://assets/Models/buildings2/modern_night_building_game-ready_1.jpg" id="2_5tbrx"]
+[ext_resource type="Texture2D" uid="uid://bumfmkio2tpej" path="res://assets/Models/buildings2/modern_night_building_game-ready_2.png" id="3_nlrpl"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o2o6m"]
+resource_name = "Condenser_Unit"
+cull_mode = 2
+albedo_texture = ExtResource("1_asy23")
+metallic = 0.4706616
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_a8e5v"]
+_surfaces = [{
+"aabb": AABB(-391.50687, -99.99981, -99.99991, 491.50684, 200, 200),
+"format": 34896613377,
+"index_count": 72,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAACAAEAAwAEAAEABQAAAAIAAwAAAAUABAAGAAIABQACAAYAAwAHAAQAAwAFAAcABwAGAAQABwAFAAYACAAJAAoACAALAAkADAAKAAkACwAMAAkADQAIAAoACwAIAA0ADAAOAAoADQAKAA4ACwAPAAwACwANAA8ADwAOAAwADwANAA4A"),
+"name": "Condenser_Unit",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 16,
+"vertex_data": PackedByteArray("1JcAAP//AADUl///AAAAANSX/////wAA1JcAAAAAAAD/////AAAAAP//AAD//wAA////////AAD//wAAAAAAACpoAAD//wAAKmj//wAAAAAqaP////8AACpoAAAAAAAAAAD//wAAAAAAAAAA//8AAAAA/////wAAAAAAAAAAAAA=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_rmf6q"]
+resource_name = "Sketchfab_Scene_Building_Condenser Unit_0"
+_surfaces = [{
+"aabb": AABB(-391.50687, -99.99981, -99.99991, 491.50684, 200, 200),
+"attribute_data": PackedByteArray("D5NZhlnzsu4Pk7LuWfNZho+Kix1z+hp5j4oaeXP6ix319CSGXJEw8fX0MPFckSSGq31xhw0K9e6rffXuDQpxh/4Ix2AxftEuMX7HYP4I0S7hfoZh1wgFLNcIhmHhfgUsD5NZhlnzsu4Pk7LuWfNZho+Kix1z+hp5j4oaeXP6ix319CSGXJEw8fX0MPFckSSGq31xhw0K9e6rffXuDQpxh/4Ix2AxftEuMX7HYP4I0S7hfoZh1wgFLNcIhmHhfgUs"),
+"format": 34896613399,
+"index_count": 72,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkAHAAdAB4AHAAfAB0AIAAhACIAIAAjACEAJAAlACYAJAAnACUAKAApACoAKAArACkALAAtAC4ALAAvAC0A"),
+"material": SubResource("StandardMaterial3D_o2o6m"),
+"name": "Condenser_Unit",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 48,
+"vertex_data": PackedByteArray("1JcAAP/////Ul///AAD//9SX////////1JcAAAAA///UlwAAAAD///////8AAP//1Jf//wAA/////wAAAAD/////AAAAAP8//////////z//////AAD/P///AAD///8///8AAP///n/Ul//////+f/////////5/1JcAAP///n/UlwAAAAD/v///AAD///+///8AAAAA/7/UlwAA////v/////8AAP8/1Jf//////z/Ul///AAD/P/////////8/KmgAAP////8qaP//AAD//ypo////////KmgAAAAA//8qaAAAAAD//wAA//8AAP//Kmj//wAA//8AAAAAAAD//wAAAAAAAP8/AAD//////z8AAP//AAD/PwAAAAD///8/AAAAAP//AAAqaP////8AAAAA/////wAAKmgAAP//AAAqaAAAAAD//wAAAAD/////AAAAAAAA//8qaAAA/////wAA//8AAAAAKmj/////AAAqaP//AAAAAAAA/////wAA/z//f/8//3//P/9//z//f////3////9/////f////3//fwAA/38AAP9/AAD/fwAA/3////9/////f////3///wAA/38AAP9/AAD/fwAA/3////9/////f////3////9//z//f/8//3//P/9//z//f/9//3//f/9//3//f/9//3//fwAA/38AAP9/AAD/fwAA/3////9/////f////3////9//7//f/+//3//v/9//7//f/8//3//P/9//z//f/8/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_a8e5v")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c82ky"]
+resource_name = "Building_Side"
+cull_mode = 2
+albedo_texture = ExtResource("2_5tbrx")
+metallic = 0.41820398
+metallic_texture = ExtResource("3_nlrpl")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("3_nlrpl")
+roughness_texture_channel = 1
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 2.2585928
+emission_operator = 1
+emission_texture = ExtResource("2_5tbrx")
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_bhwvx"]
+_surfaces = [{
+"aabb": AABB(-818.822, -5970.3623, -3504.9485, 2195.9243, 5935.088, 4099.05),
+"format": 34896654337,
+"index_count": 24,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAAAAIAAwAFAAEABAACAAYAAwAHAAUABwAEAAYABwAGAAUA"),
+"name": "Building_Side",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("//8AAP//AAD/////AAAAAP///////wAA//8AAAAAAAAAAAAA//8AAAAA//8AAAAAAAD/////AAAAAAAAAAAAAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_hmd4t"]
+resource_name = "Sketchfab_Scene_Building_Building Side_0"
+_surfaces = [{
+"aabb": AABB(-818.822, -5970.3623, -3504.9485, 2195.9243, 5935.088, 4099.05),
+"attribute_data": PackedByteArray("VvyoA1b8qAPsV3w/EAVqPKgDVvyoA1b8IAVqPOxXfD9W/Fb8VvxW/OxXfD/sV3w/qAOoA6gDqAMgBWo8EAVqPFb8qANW/KgD7Fd8PxAFajyoA1b8qANW/CAFajzsV3w/VvxW/Fb8VvzsV3w/7Fd8P6gDqAOoA6gDIAVqPBAFajxW/KgDVvyoA+xXfD8QBWo8qANW/KgDVvwgBWo87Fd8P1b8VvxW/Fb87Fd8P+xXfD+oA6gDqAOoAyAFajwQBWo8VvyoA1b8qAPsV3w/EAVqPKgDVvyoA1b8IAVqPOxXfD9W/Fb8VvxW/OxXfD/sV3w/qAOoA6gDqAMgBWo8EAVqPA=="),
+"format": 34896654455,
+"index_count": 24,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0A"),
+"material": SubResource("StandardMaterial3D_c82ky"),
+"name": "Building_Side",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 16,
+"vertex_data": PackedByteArray("//8AAP///z//////AAD/P/////////8///8AAAAA/z///wAAAAD+fwAA//8AAP5//////wAA/n8AAAAAAAD+fwAAAAAAAP8/AAD//////z8AAP//AAD/PwAAAAD///8/AAAAAP//AAD///////8AAAAA/////wAA//8AAP//AAD/f////3////9/////f////3////9/////f////3////9/AAD/fwAA/38AAP9/AAD/f////3////9/////f///")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_bhwvx")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ta2vk"]
+size = Vector3(2195.9243, 5935.088, 4099.05)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nocv5"]
+resource_name = "Dark"
+cull_mode = 2
+albedo_color = Color(0.46460178, 0.46460178, 0.46460178, 1)
+metallic = 1.0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ie00c"]
+_surfaces = [{
+"aabb": AABB(-818.822, -5970.3623, -3504.9485, 2195.9243, 5935.088, 4099.05),
+"format": 34359742465,
+"index_count": 60,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABgAFAAcABwAFAAgABAAIAAUABwAIAAkABgAKAAQABAAKAAsABgAMAAoADQAIAAQABAALAA0ADQAJAAgADQALAA4ADwAHAAkADwAJAA0ABgAHAA8ADQAOAA8ADwAMAAYADwAOAAwA"),
+"name": "Dark",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 16,
+"vertex_data": PackedByteArray("RyOsROaSusUtD1vFnLRMxOaSusV+hhREnLRMxOaSusUtD1vFRyOsROaSusV+hhREi8CiROYYDcKg+OJDJe85xF0zv8Kg+OJDJe85xOYYDcKg+OJDJe85xF0zv8KhTFLFi8CiRF0zv8Kg+OJDi8CiRF0zv8KhTFLFRyOsROYYDcJ+hhRERyOsROYYDcItD1vFnLRMxOYYDcJ+hhREi8CiROYYDcKhTFLFnLRMxOYYDcItD1vFJe85xOYYDcKhTFLF")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_gxxyn"]
+resource_name = "Sketchfab_Scene_Building_Dark_0"
+_surfaces = [{
+"aabb": AABB(-818.822, -5970.3623, -3504.9485, 2195.9243, 5935.088, 4099.05),
+"attribute_data": PackedByteArray("AAAAPgAAAD8AAMA+AABAPwAAwD4AAAA/AAAAPgAAQD/Iz10/yM89PzgwIj/Hzz0/ODAiP8fPPT/Iz10/yM89P8jPXT/Izz0/AABgPwAAAD/Hz10/NzACPwAAID8AAAA/AABgPwAAQD84MCI/ODACPzgwIj/Hzz0/AAAgPwAAQD84MCI/ODACP8jPXT/Izz0/x89dPzcwAj84MCI/x889PzgwIj84MAI/x89dPzcwAj/Hz10/NzACPzgwIj84MAI/ODAiP8fPPT84MCI/ODACPzgwIj84MAI/ODAiP8fPPT/Hz10/NzACP8jPXT/Izz0/yM9dP8jPPT/Hz10/NzACPw=="),
+"format": 34359742487,
+"index_count": 60,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACgAJAAsACAAMAAkACgALAA0ADgAMAAgADQALAA8ADgAPAAwADQAPAA4AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkAHAAdAB4AHAAfAB0A"),
+"material": SubResource("StandardMaterial3D_nocv5"),
+"name": "Dark",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 32,
+"vertex_data": PackedByteArray("RyOsROaSusUtD1vFnLRMxOaSusV+hhREnLRMxOaSusUtD1vFRyOsROaSusV+hhREi8CiROYYDcKg+OJDJe85xF0zv8Kg+OJDJe85xOYYDcKg+OJDi8CiRF0zv8Kg+OJDi8CiROYYDcKg+OJDRyOsROYYDcItD1vFi8CiROYYDcKhTFLFnLRMxOYYDcItD1vFRyOsROYYDcJ+hhREJe85xOYYDcKhTFLFJe85xOYYDcKg+OJDnLRMxOYYDcJ+hhREJe85xF0zv8KhTFLFi8CiRF0zv8Kg+OJDi8CiRF0zv8KhTFLFJe85xF0zv8Kg+OJDJe85xOYYDcKhTFLFi8CiRF0zv8KhTFLFi8CiROYYDcKhTFLFJe85xF0zv8KhTFLFJe85xOYYDcKg+OJDJe85xF0zv8KhTFLFJe85xOYYDcKhTFLFJe85xF0zv8Kg+OJDi8CiROYYDcKhTFLFi8CiRF0zv8Kg+OJDi8CiROYYDcKg+OJDi8CiRF0zv8KhTFLF/3///wAA/z//f///AAD/P/9///8AAP8//3///wAA/z//f/9/////P/9//3////8//3//f////z//f/9/////P/9/AAD+//8//38AAP///z//fwAA////P/9/AAD+//8//38AAP///z//fwAA/v//P/9/AAD+//8//38AAP7//z//fwAA/v//P/9/AAD///8//38AAP7//z//fwAA////P/////////+//////////7//////////v/////////+/AAD/f////78AAP9/////vwAA/3////+/AAD/f////7////9/////v////3////+/////f////7////9/////vw==")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_ie00c")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_trwf2"]
+size = Vector3(2195.9243, 5935.088, 4099.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k17ws"]
+size = Vector3(2195.9243, 5935.088, 4099.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qja24"]
+size = Vector3(2195.9243, 5935.088, 4099.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_61uw2"]
+size = Vector3(2195.9243, 5935.088, 4099.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_aw7y0"]
+size = Vector3(2195.9243, 5935.088, 4099.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yhbo8"]
+size = Vector3(2195.9243, 5935.088, 4099.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_eokvk"]
+size = Vector3(2195.9243, 5935.088, 4099.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kr81a"]
+size = Vector3(2195.9243, 5935.088, 4099.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ub8ps"]
+size = Vector3(2195.9243, 5935.088, 4099.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pgvli"]
+size = Vector3(2195.9243, 5935.088, 4099.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5bf8b"]
+size = Vector3(2195.9243, 5935.088, 4099.05)
+
+[node name="Node3D" type="Node3D" unique_id=2110334172]
+
+[node name="Sketchfab_Scene2" type="Node3D" parent="." unique_id=446840592]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.813015, 25.750763, 66.423706)
+
+[node name="Building_Condenser Unit_0" type="MeshInstance3D" parent="Sketchfab_Scene2" unique_id=556670126]
+transform = Transform3D(-0.017055847, 0, 0, 0, 0.0143100675, -7.987891e-10, 0, 1.2510258e-09, 0.009137081, 4.760975, 42.970535, 13.298325)
+mesh = SubResource("ArrayMesh_rmf6q")
+
+[node name="Building_Building Side_0" type="MeshInstance3D" parent="Sketchfab_Scene2" unique_id=127127328]
+transform = Transform3D(-0.017055847, 0, 0, 0, 0.0143100675, -7.987891e-10, 0, 1.2510258e-09, 0.009137081, 4.760975, 42.970535, 13.298325)
+mesh = SubResource("ArrayMesh_hmd4t")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene2/Building_Building Side_0" unique_id=35016704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 279.14014, -3002.8184, -1455.4236)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene2/Building_Building Side_0/StaticBody3D" unique_id=1572292499]
+shape = SubResource("BoxShape3D_ta2vk")
+
+[node name="Building_Dark_0" type="MeshInstance3D" parent="Sketchfab_Scene2" unique_id=281831366]
+transform = Transform3D(-0.017055847, 0, 0, 0, 0.0143100675, -7.987891e-10, 0, 1.2510258e-09, 0.009137081, 4.760975, 42.970535, 13.298325)
+mesh = SubResource("ArrayMesh_gxxyn")
+
+[node name="Sketchfab_Scene3" type="Node3D" parent="." unique_id=489133554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.813015, -16.325676, 104.16404)
+
+[node name="Building_Condenser Unit_0" type="MeshInstance3D" parent="Sketchfab_Scene3" unique_id=323026530]
+transform = Transform3D(-0.017055847, 0, 0, 0, 0.0143100675, -7.987891e-10, 0, 1.2510258e-09, 0.009137081, 4.760975, 42.97053, 13.298325)
+mesh = SubResource("ArrayMesh_rmf6q")
+
+[node name="Building_Building Side_0" type="MeshInstance3D" parent="Sketchfab_Scene3" unique_id=598319071]
+transform = Transform3D(-0.017055847, 0, 0, 0, 0.0143100675, -7.987891e-10, 0, 1.2510258e-09, 0.009137081, 4.760975, 42.97053, 13.298325)
+mesh = SubResource("ArrayMesh_hmd4t")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene3/Building_Building Side_0" unique_id=2058653180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 279.14014, -3002.8184, -1455.4236)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene3/Building_Building Side_0/StaticBody3D" unique_id=1775899076]
+shape = SubResource("BoxShape3D_trwf2")
+
+[node name="Building_Dark_0" type="MeshInstance3D" parent="Sketchfab_Scene3" unique_id=124155257]
+transform = Transform3D(-0.017055847, 0, 0, 0, 0.0143100675, -7.987891e-10, 0, 1.2510258e-09, 0.009137081, 4.760975, 42.97053, 13.298325)
+mesh = SubResource("ArrayMesh_gxxyn")
+
+[node name="Sketchfab_Scene4" type="Node3D" parent="." unique_id=2146423995]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.813015, 8.021984, 141.45706)
+
+[node name="Building_Condenser Unit_0" type="MeshInstance3D" parent="Sketchfab_Scene4" unique_id=1510130055]
+transform = Transform3D(-0.017055847, 0, 0, 0, 0.0143100675, -7.987891e-10, 0, 1.2510258e-09, 0.009137081, 4.760975, 42.97053, 13.298325)
+mesh = SubResource("ArrayMesh_rmf6q")
+
+[node name="Building_Building Side_0" type="MeshInstance3D" parent="Sketchfab_Scene4" unique_id=1726202878]
+transform = Transform3D(-0.017055847, 0, 0, 0, 0.0143100675, -7.987891e-10, 0, 1.2510258e-09, 0.009137081, 4.760975, 42.97053, 13.298325)
+mesh = SubResource("ArrayMesh_hmd4t")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene4/Building_Building Side_0" unique_id=426342375]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 279.14014, -3002.8184, -1455.4236)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene4/Building_Building Side_0/StaticBody3D" unique_id=1267005629]
+shape = SubResource("BoxShape3D_k17ws")
+
+[node name="Building_Dark_0" type="MeshInstance3D" parent="Sketchfab_Scene4" unique_id=834614843]
+transform = Transform3D(-0.017055847, 0, 0, 0, 0.0143100675, -7.987891e-10, 0, 1.2510258e-09, 0.009137081, 4.760975, 42.97053, 13.298325)
+mesh = SubResource("ArrayMesh_gxxyn")
+
+[node name="Sketchfab_Scene5" type="Node3D" parent="." unique_id=1557414561]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.489834, 28.210667, 150.55269)
+
+[node name="Sketchfab_model" type="Node3D" parent="Sketchfab_Scene5" unique_id=1861923517]
+transform = Transform3D(18.726675, 0, 0, 0, 4.158157e-15, 18.726675, 0, -18.726675, 4.158157e-15, 0, 0, 0)
+
+[node name="55cb069679a246d1a0a9714688e1371f_fbx" type="Node3D" parent="Sketchfab_Scene5/Sketchfab_model" unique_id=129459617]
+transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+
+[node name="RootNode" type="Node3D" parent="Sketchfab_Scene5/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx" unique_id=229911675]
+
+[node name="Building" type="Node3D" parent="Sketchfab_Scene5/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode" unique_id=703269484]
+transform = Transform3D(-0.09107782, 0, 0, 0, 0.07641542, -4.2655146e-09, 0, 6.680448e-09, 0.048791796, 25.423483, 229.46162, 71.012726)
+
+[node name="Building_Condenser Unit_0" type="MeshInstance3D" parent="Sketchfab_Scene5/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building" unique_id=2119316840]
+mesh = SubResource("ArrayMesh_rmf6q")
+
+[node name="Building_Building Side_0" type="MeshInstance3D" parent="Sketchfab_Scene5/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building" unique_id=992124524]
+mesh = SubResource("ArrayMesh_hmd4t")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene5/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building/Building_Building Side_0" unique_id=476617836]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 279.14014, -3002.8184, -1455.4236)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene5/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building/Building_Building Side_0/StaticBody3D" unique_id=692891179]
+shape = SubResource("BoxShape3D_qja24")
+
+[node name="Building_Dark_0" type="MeshInstance3D" parent="Sketchfab_Scene5/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building" unique_id=2084503117]
+mesh = SubResource("ArrayMesh_gxxyn")
+
+[node name="Sketchfab_Scene6" type="Node3D" parent="." unique_id=1025582215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.120056, -0.06796837, 150.55269)
+
+[node name="Sketchfab_model" type="Node3D" parent="Sketchfab_Scene6" unique_id=1129354619]
+transform = Transform3D(18.726675, 0, 0, 0, 4.158157e-15, 18.726675, 0, -18.726675, 4.158157e-15, 0, 0, 0)
+
+[node name="55cb069679a246d1a0a9714688e1371f_fbx" type="Node3D" parent="Sketchfab_Scene6/Sketchfab_model" unique_id=895047561]
+transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+
+[node name="RootNode" type="Node3D" parent="Sketchfab_Scene6/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx" unique_id=1866753005]
+
+[node name="Building" type="Node3D" parent="Sketchfab_Scene6/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode" unique_id=1605664980]
+transform = Transform3D(-0.09107782, 0, 0, 0, 0.07641542, -4.2655146e-09, 0, 6.680448e-09, 0.048791796, 25.423483, 229.46162, 71.012726)
+
+[node name="Building_Condenser Unit_0" type="MeshInstance3D" parent="Sketchfab_Scene6/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building" unique_id=1683467319]
+mesh = SubResource("ArrayMesh_rmf6q")
+
+[node name="Building_Building Side_0" type="MeshInstance3D" parent="Sketchfab_Scene6/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building" unique_id=1999738135]
+mesh = SubResource("ArrayMesh_hmd4t")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene6/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building/Building_Building Side_0" unique_id=1237842546]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 279.14014, -3002.8184, -1455.4236)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene6/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building/Building_Building Side_0/StaticBody3D" unique_id=1542137925]
+shape = SubResource("BoxShape3D_61uw2")
+
+[node name="Building_Dark_0" type="MeshInstance3D" parent="Sketchfab_Scene6/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building" unique_id=1005727714]
+mesh = SubResource("ArrayMesh_gxxyn")
+
+[node name="Sketchfab_Scene7" type="Node3D" parent="." unique_id=1840949149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.448956, -23.181719, 150.55269)
+
+[node name="Sketchfab_model" type="Node3D" parent="Sketchfab_Scene7" unique_id=1757791827]
+transform = Transform3D(18.726675, 0, 0, 0, 4.158157e-15, 18.726675, 0, -18.726675, 4.158157e-15, 0, 0, 0)
+
+[node name="55cb069679a246d1a0a9714688e1371f_fbx" type="Node3D" parent="Sketchfab_Scene7/Sketchfab_model" unique_id=1093855447]
+transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+
+[node name="RootNode" type="Node3D" parent="Sketchfab_Scene7/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx" unique_id=195490513]
+
+[node name="Building" type="Node3D" parent="Sketchfab_Scene7/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode" unique_id=964442969]
+transform = Transform3D(-0.09107782, 0, 0, 0, 0.07641542, -4.2655146e-09, 0, 6.680448e-09, 0.048791796, 25.423483, 229.46162, 71.012726)
+
+[node name="Building_Condenser Unit_0" type="MeshInstance3D" parent="Sketchfab_Scene7/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building" unique_id=436658833]
+mesh = SubResource("ArrayMesh_rmf6q")
+
+[node name="Building_Building Side_0" type="MeshInstance3D" parent="Sketchfab_Scene7/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building" unique_id=790500722]
+mesh = SubResource("ArrayMesh_hmd4t")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene7/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building/Building_Building Side_0" unique_id=1943175792]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 279.14014, -3002.8184, -1455.4236)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene7/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building/Building_Building Side_0/StaticBody3D" unique_id=1019482950]
+shape = SubResource("BoxShape3D_aw7y0")
+
+[node name="Building_Dark_0" type="MeshInstance3D" parent="Sketchfab_Scene7/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building" unique_id=1365882685]
+mesh = SubResource("ArrayMesh_gxxyn")
+
+[node name="Sketchfab_Scene8" type="Node3D" parent="." unique_id=689418494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.11861, -14.833441, 113.344284)
+
+[node name="Sketchfab_model" type="Node3D" parent="Sketchfab_Scene8" unique_id=1205694902]
+transform = Transform3D(18.726675, 0, 0, 0, 4.158157e-15, 18.726675, 0, -18.726675, 4.158157e-15, 0, 0, 0)
+
+[node name="55cb069679a246d1a0a9714688e1371f_fbx" type="Node3D" parent="Sketchfab_Scene8/Sketchfab_model" unique_id=1125009899]
+transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+
+[node name="RootNode" type="Node3D" parent="Sketchfab_Scene8/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx" unique_id=658190659]
+
+[node name="Building" type="Node3D" parent="Sketchfab_Scene8/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode" unique_id=2001794341]
+transform = Transform3D(-0.09107782, 0, 0, 0, 0.07641542, -4.2655146e-09, 0, 6.680448e-09, 0.048791796, 25.423483, 229.46162, 71.012726)
+
+[node name="Building_Condenser Unit_0" type="MeshInstance3D" parent="Sketchfab_Scene8/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building" unique_id=1587630935]
+mesh = SubResource("ArrayMesh_rmf6q")
+
+[node name="Building_Building Side_0" type="MeshInstance3D" parent="Sketchfab_Scene8/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building" unique_id=290107543]
+mesh = SubResource("ArrayMesh_hmd4t")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene8/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building/Building_Building Side_0" unique_id=1799354347]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 279.14014, -3002.8184, -1455.4236)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene8/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building/Building_Building Side_0/StaticBody3D" unique_id=1288195036]
+shape = SubResource("BoxShape3D_yhbo8")
+
+[node name="Building_Dark_0" type="MeshInstance3D" parent="Sketchfab_Scene8/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building" unique_id=1080612741]
+mesh = SubResource("ArrayMesh_gxxyn")
+
+[node name="Sketchfab_Scene9" type="Node3D" parent="." unique_id=1566715525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.11861, 0.9431057, 75.7518)
+
+[node name="Sketchfab_model" type="Node3D" parent="Sketchfab_Scene9" unique_id=1480486536]
+transform = Transform3D(18.726675, 0, 0, 0, 4.158157e-15, 18.726675, 0, -18.726675, 4.158157e-15, 0, 0, 0)
+
+[node name="55cb069679a246d1a0a9714688e1371f_fbx" type="Node3D" parent="Sketchfab_Scene9/Sketchfab_model" unique_id=1442559543]
+transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+
+[node name="RootNode" type="Node3D" parent="Sketchfab_Scene9/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx" unique_id=558672229]
+
+[node name="Building" type="Node3D" parent="Sketchfab_Scene9/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode" unique_id=470441450]
+transform = Transform3D(-0.09107782, 0, 0, 0, 0.07641542, -4.2655146e-09, 0, 6.680448e-09, 0.048791796, 25.423483, 229.46162, 71.012726)
+
+[node name="Building_Condenser Unit_0" type="MeshInstance3D" parent="Sketchfab_Scene9/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building" unique_id=188305563]
+mesh = SubResource("ArrayMesh_rmf6q")
+
+[node name="Building_Building Side_0" type="MeshInstance3D" parent="Sketchfab_Scene9/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building" unique_id=368975716]
+mesh = SubResource("ArrayMesh_hmd4t")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene9/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building/Building_Building Side_0" unique_id=184143922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 279.14014, -3002.8184, -1455.4236)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene9/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building/Building_Building Side_0/StaticBody3D" unique_id=1125099531]
+shape = SubResource("BoxShape3D_eokvk")
+
+[node name="Building_Dark_0" type="MeshInstance3D" parent="Sketchfab_Scene9/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building" unique_id=762148703]
+mesh = SubResource("ArrayMesh_gxxyn")
+
+[node name="Sketchfab_Scene10" type="Node3D" parent="." unique_id=1858398495]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.11861, 20.8458, 38.45709)
+
+[node name="Sketchfab_model" type="Node3D" parent="Sketchfab_Scene10" unique_id=1186922985]
+transform = Transform3D(18.726675, 0, 0, 0, 4.158157e-15, 18.726675, 0, -18.726675, 4.158157e-15, 0, 0, 0)
+
+[node name="55cb069679a246d1a0a9714688e1371f_fbx" type="Node3D" parent="Sketchfab_Scene10/Sketchfab_model" unique_id=1862225410]
+transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+
+[node name="RootNode" type="Node3D" parent="Sketchfab_Scene10/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx" unique_id=2052620781]
+
+[node name="Building" type="Node3D" parent="Sketchfab_Scene10/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode" unique_id=1050854536]
+transform = Transform3D(-0.09107782, 0, 0, 0, 0.07641542, -4.2655146e-09, 0, 6.680448e-09, 0.048791796, 25.423483, 229.46162, 71.012726)
+
+[node name="Building_Condenser Unit_0" type="MeshInstance3D" parent="Sketchfab_Scene10/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building" unique_id=182585438]
+mesh = SubResource("ArrayMesh_rmf6q")
+
+[node name="Building_Building Side_0" type="MeshInstance3D" parent="Sketchfab_Scene10/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building" unique_id=1862155775]
+mesh = SubResource("ArrayMesh_hmd4t")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene10/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building/Building_Building Side_0" unique_id=412489648]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 279.14014, -3002.8184, -1455.4236)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene10/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building/Building_Building Side_0/StaticBody3D" unique_id=662606014]
+shape = SubResource("BoxShape3D_kr81a")
+
+[node name="Building_Dark_0" type="MeshInstance3D" parent="Sketchfab_Scene10/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building" unique_id=1135130145]
+mesh = SubResource("ArrayMesh_gxxyn")
+
+[node name="Sketchfab_Scene11" type="Node3D" parent="." unique_id=745297898]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.11861, -13.824507, 1.1571541)
+
+[node name="Sketchfab_model" type="Node3D" parent="Sketchfab_Scene11" unique_id=386954749]
+transform = Transform3D(18.726675, 0, 0, 0, 4.158157e-15, 18.726675, 0, -18.726675, 4.158157e-15, 0, 0, 0)
+
+[node name="55cb069679a246d1a0a9714688e1371f_fbx" type="Node3D" parent="Sketchfab_Scene11/Sketchfab_model" unique_id=1734546077]
+transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+
+[node name="RootNode" type="Node3D" parent="Sketchfab_Scene11/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx" unique_id=1987134832]
+
+[node name="Building" type="Node3D" parent="Sketchfab_Scene11/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode" unique_id=1621379843]
+transform = Transform3D(-0.09107782, 0, 0, 0, 0.07641542, -4.2655146e-09, 0, 6.680448e-09, 0.048791796, 25.423483, 229.46162, 71.012726)
+
+[node name="Building_Condenser Unit_0" type="MeshInstance3D" parent="Sketchfab_Scene11/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building" unique_id=135050971]
+mesh = SubResource("ArrayMesh_rmf6q")
+
+[node name="Building_Building Side_0" type="MeshInstance3D" parent="Sketchfab_Scene11/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building" unique_id=439343627]
+mesh = SubResource("ArrayMesh_hmd4t")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene11/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building/Building_Building Side_0" unique_id=1166086946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 279.14014, -3002.8184, -1455.4236)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene11/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building/Building_Building Side_0/StaticBody3D" unique_id=1347887468]
+shape = SubResource("BoxShape3D_ub8ps")
+
+[node name="Building_Dark_0" type="MeshInstance3D" parent="Sketchfab_Scene11/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building" unique_id=1361373153]
+mesh = SubResource("ArrayMesh_gxxyn")
+
+[node name="Sketchfab_Scene12" type="Node3D" parent="." unique_id=268015113]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 29.909103, 5.195709, -18.130808)
+
+[node name="Sketchfab_model" type="Node3D" parent="Sketchfab_Scene12" unique_id=441145930]
+transform = Transform3D(18.726675, 0, 0, 0, 4.158157e-15, 18.726675, 0, -18.726675, 4.158157e-15, 0, 0, 0)
+
+[node name="55cb069679a246d1a0a9714688e1371f_fbx" type="Node3D" parent="Sketchfab_Scene12/Sketchfab_model" unique_id=1348972177]
+transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+
+[node name="RootNode" type="Node3D" parent="Sketchfab_Scene12/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx" unique_id=370385395]
+
+[node name="Building" type="Node3D" parent="Sketchfab_Scene12/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode" unique_id=573265120]
+transform = Transform3D(-0.09107782, 0, 0, 0, 0.07641542, -4.2655146e-09, 0, 6.680448e-09, 0.048791796, 25.423483, 229.46162, 71.012726)
+
+[node name="Building_Condenser Unit_0" type="MeshInstance3D" parent="Sketchfab_Scene12/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building" unique_id=1455982305]
+mesh = SubResource("ArrayMesh_rmf6q")
+
+[node name="Building_Building Side_0" type="MeshInstance3D" parent="Sketchfab_Scene12/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building" unique_id=639679966]
+mesh = SubResource("ArrayMesh_hmd4t")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene12/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building/Building_Building Side_0" unique_id=141469647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 279.14014, -3002.8184, -1455.4236)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene12/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building/Building_Building Side_0/StaticBody3D" unique_id=516388209]
+shape = SubResource("BoxShape3D_pgvli")
+
+[node name="Building_Dark_0" type="MeshInstance3D" parent="Sketchfab_Scene12/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building" unique_id=581277476]
+mesh = SubResource("ArrayMesh_gxxyn")
+
+[node name="Sketchfab_Scene13" type="Node3D" parent="." unique_id=483574161]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, -25.231613, -16.858492, -18.130808)
+
+[node name="Sketchfab_model" type="Node3D" parent="Sketchfab_Scene13" unique_id=222834686]
+transform = Transform3D(18.726675, 0, 0, 0, 4.158157e-15, 18.726675, 0, -18.726675, 4.158157e-15, 0, 0, 0)
+
+[node name="55cb069679a246d1a0a9714688e1371f_fbx" type="Node3D" parent="Sketchfab_Scene13/Sketchfab_model" unique_id=81181200]
+transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+
+[node name="RootNode" type="Node3D" parent="Sketchfab_Scene13/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx" unique_id=1778989102]
+
+[node name="Building" type="Node3D" parent="Sketchfab_Scene13/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode" unique_id=745655722]
+transform = Transform3D(-0.09107782, 0, 0, 0, 0.07641542, -4.2655146e-09, 0, 6.680448e-09, 0.048791796, 25.423483, 229.46162, 71.012726)
+
+[node name="Building_Condenser Unit_0" type="MeshInstance3D" parent="Sketchfab_Scene13/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building" unique_id=808848790]
+mesh = SubResource("ArrayMesh_rmf6q")
+
+[node name="Building_Building Side_0" type="MeshInstance3D" parent="Sketchfab_Scene13/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building" unique_id=1823143110]
+mesh = SubResource("ArrayMesh_hmd4t")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene13/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building/Building_Building Side_0" unique_id=1502487691]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 279.14014, -3002.8184, -1455.4236)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene13/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building/Building_Building Side_0/StaticBody3D" unique_id=1326449956]
+shape = SubResource("BoxShape3D_5bf8b")
+
+[node name="Building_Dark_0" type="MeshInstance3D" parent="Sketchfab_Scene13/Sketchfab_model/55cb069679a246d1a0a9714688e1371f_fbx/RootNode/Building" unique_id=1879180434]
+mesh = SubResource("ArrayMesh_gxxyn")

@@ -6582,4 +6582,32 @@ mesh = SubResource("ArrayMesh_rasrb")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12214661, -0.24461508, -0.043858528)
 mesh = SubResource("ArrayMesh_1nfo0")
 
+[node name="sala4" type="Node3D" parent="salas" unique_id=1834453420]
+
+[node name="papel3" type="Node3D" parent="salas/sala4" unique_id=560806380]
+transform = Transform3D(0.21738939, -0.09876632, -4.317213e-09, 3.3277508e-16, -8.742278e-09, 0.2, -0.123457894, -0.17391151, -7.601913e-09, 11.657373, -2.1908393, 65.09979)
+
+[node name="Cube_002_0" type="MeshInstance3D" parent="salas/sala4/papel3" unique_id=1442643012]
+transform = Transform3D(1, 2.9802322e-08, 0, 0, 1, -3.5527137e-15, 0, 3.5527137e-15, 1, 0, 0, -0.18001127)
+mesh = SubResource("ArrayMesh_7tcdn")
+
+[node name="mesa" type="Node3D" parent="salas/sala4" unique_id=1306108934]
+transform = Transform3D(-0.39931154, -0.13703227, -5.9898704e-09, 0, -1.8453639e-08, 0.42217007, -0.13703227, 0.39931154, 1.7454461e-08, 10.894776, -2.3853312, 64.859436)
+
+[node name="Cube_020_0" type="MeshInstance3D" parent="salas/sala4/mesa" unique_id=701784651]
+mesh = SubResource("ArrayMesh_vjklx")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="salas/sala4/mesa/Cube_020_0" unique_id=591706095]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="salas/sala4/mesa/Cube_020_0/StaticBody3D" unique_id=649975046]
+shape = SubResource("ConcavePolygonShape3D_2viwe")
+
+[node name="Cube_020_1" type="MeshInstance3D" parent="salas/sala4/mesa" unique_id=1450493947]
+mesh = SubResource("ArrayMesh_si6rx")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="salas/sala4/mesa/Cube_020_1" unique_id=1920036465]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="salas/sala4/mesa/Cube_020_1/StaticBody3D" unique_id=1736728005]
+shape = SubResource("ConcavePolygonShape3D_2msp3")
+
 [connection signal="body_entered" from="MeshInstance3D/Area3D" to="MeshInstance3D/Area3D" method="_on_body_entered"]

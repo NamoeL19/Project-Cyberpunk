@@ -71,11 +71,11 @@ font_size = 102
 
 [sub_resource type="LabelSettings" id="LabelSettings_ur7pv"]
 font = ExtResource("8_ur7pv")
-font_size = 152
+font_size = 102
 
 [sub_resource type="LabelSettings" id="LabelSettings_y4r1p"]
 font = ExtResource("8_ur7pv")
-font_size = 138
+font_size = 114
 
 [sub_resource type="LabelSettings" id="LabelSettings_qhqgy"]
 font_size = 38
@@ -92,14 +92,6 @@ font_color = Color(0, 1, 1, 1)
 shadow_size = 7
 shadow_color = Color(0, 0, 0, 0.4627451)
 shadow_offset = Vector2(2.9, 2.885)
-
-[sub_resource type="LabelSettings" id="LabelSettings_g4v7s"]
-font_size = 35
-outline_size = 11
-outline_color = Color(0, 0, 0, 1)
-shadow_size = 0
-shadow_color = Color(0, 0, 0, 0.1882353)
-shadow_offset = Vector2(-2.28, 6.66)
 
 [node name="player" type="CharacterBody3D" unique_id=43849580 node_paths=PackedStringArray("hurt_audio", "dead_audio") groups=["player"]]
 script = ExtResource("1_3vyb7")
@@ -158,6 +150,7 @@ current_weapon = ExtResource("5_tuyoq")
 weapon_model_parent = NodePath("../../head/Camera3D")
 muzzle_raycast = NodePath("../../head/Camera3D/RayCast3D")
 shooter = NodePath("../..")
+debug_sound = false
 metadata/_custom_type_script = "uid://dqpm2d1g275fs"
 
 [node name="KeyItemComponent" type="Node" parent="Components" unique_id=1012000908]
@@ -193,10 +186,10 @@ label_settings = SubResource("LabelSettings_57qmd")
 horizontal_alignment = 1
 
 [node name="Label3" type="Label" parent="PlayerHud/CanvasLayer/Group4Copy_0,5x" unique_id=935768001]
-offset_left = -327.7231
-offset_top = -220.16556
-offset_right = 469.2769
-offset_bottom = 28.834442
+offset_left = -538.4213
+offset_top = -212.98015
+offset_right = 673.5787
+offset_bottom = 162.01985
 text = "Colete o cartão
 de acesso"
 label_settings = SubResource("LabelSettings_ur7pv")
@@ -286,23 +279,6 @@ offset_bottom = 37.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("7_fjrip")
-
-[node name="Label" type="Label" parent="PlayerHud/CanvasLayer" unique_id=48951227]
-visible = false
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -168.0
-offset_top = -317.0
-offset_right = 168.0
-offset_bottom = -268.0
-grow_horizontal = 2
-grow_vertical = 0
-text = "Press \"E\" to interact"
-label_settings = SubResource("LabelSettings_g4v7s")
-horizontal_alignment = 1
 
 [node name="StairsAheadRayCast3D" type="RayCast3D" parent="." unique_id=1880824367]
 unique_name_in_owner = true

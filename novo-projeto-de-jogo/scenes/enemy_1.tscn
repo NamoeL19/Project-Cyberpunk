@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://c4i0h1po7cxnm" path="res://scripts/States/EnemyAttackTest.gd" id="9_tcrox"]
 [ext_resource type="Script" uid="uid://dqpm2d1g275fs" path="res://assets/weapons/scripts/weapon_controller.gd" id="11_jvuks"]
 [ext_resource type="Resource" uid="uid://c7ngle4eh2gaf" path="res://assets/weapons/recourses/pistol.tres" id="12_tcrox"]
+[ext_resource type="PackedScene" uid="uid://d4djadqpvq18c" path="res://assets/weapons/Scenes/pistol_weapon.tscn" id="14_va0nx"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_g4v7s"]
 radius = 0.4
@@ -122,8 +123,15 @@ mesh = SubResource("CylinderMesh_yf5fn")
 [node name="WeaponController" type="Node" parent="Components" unique_id=250552363 node_paths=PackedStringArray("weapon_model_parent", "muzzle_raycast", "shooter")]
 script = ExtResource("11_jvuks")
 current_weapon = ExtResource("12_tcrox")
-weapon_model_parent = NodePath("../../ZOLHUDO_DIR")
+weapon_model_parent = NodePath("../../Mostrar_Arma")
 muzzle_raycast = NodePath("../../RayCast3D")
 shooter = NodePath("../..")
 infinite_ammo = true
+debug_sound = false
 metadata/_custom_type_script = "uid://dqpm2d1g275fs"
+
+[node name="Mostrar_Arma" type="Node3D" parent="." unique_id=961326624]
+transform = Transform3D(2.155, 0, 0, 0, 2.155, 0, 0, 0, 2.155, -0.4433471, 0.09273255, 0.31413412)
+
+[node name="Node3D" parent="Mostrar_Arma" unique_id=767899228 instance=ExtResource("14_va0nx")]
+transform = Transform3D(-0.944667, -0.20864585, -0.25312284, -0.20153642, 0.9779912, -0.05400154, 0.25881913, 0, -0.9659258, 0.025065795, -0.01853775, -0.02032055)

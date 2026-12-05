@@ -123,7 +123,7 @@ mesh = SubResource("CylinderMesh_yf5fn")
 [node name="WeaponController" type="Node" parent="Components" unique_id=250552363 node_paths=PackedStringArray("weapon_model_parent", "muzzle_raycast", "shooter")]
 script = ExtResource("11_jvuks")
 current_weapon = ExtResource("12_tcrox")
-weapon_model_parent = NodePath("../../Mostrar_Arma")
+weapon_model_parent = NodePath("../../ZOLHUDO_DIR")
 muzzle_raycast = NodePath("../../RayCast3D")
 shooter = NodePath("../..")
 infinite_ammo = true

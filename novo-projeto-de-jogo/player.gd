@@ -11,7 +11,6 @@ const SENSITIVITY = 0.003
 var crounchingSpeed = 2.5
 var isCrouching = false
 
-
 #BOB VARIABLES
 const BOB_FREQ = 2.0
 const BOB_AMP = 0.08

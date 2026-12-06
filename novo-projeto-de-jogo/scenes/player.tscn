@@ -165,6 +165,7 @@ metadata/_custom_type_script = "uid://y3q0ubdiluvp"
 script = ExtResource("7_d2wvv")
 
 [node name="TutorialControle" type="Sprite2D" parent="PlayerHud" unique_id=2020872747]
+visible = false
 position = Vector2(634.5, 360.49997)
 scale = Vector2(0.71694905, 0.97425467)
 texture = ExtResource("8_3v2ag")
@@ -266,6 +267,7 @@ label_settings = SubResource("LabelSettings_d0u6y")
 horizontal_alignment = 1
 
 [node name="CanvasLayer" type="CanvasLayer" parent="PlayerHud" unique_id=1885249134]
+visible = false
 
 [node name="Group4Copy_0,5x" type="Sprite2D" parent="PlayerHud/CanvasLayer" unique_id=1701384854]
 position = Vector2(1141.625, 137.64064)
